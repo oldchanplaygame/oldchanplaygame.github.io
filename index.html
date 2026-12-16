@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yu 的热点榜</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#6b7280;--accent:#2563eb;--border:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1e24;--text:#e8eaed;--muted:#9aa3ad;--accent:#6ea8fe;--border:#2a2f36}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:8px 0 2px}.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+select,input{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px}
+input{flex:1;min-width:140px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:6px 18px 12px;margin-bottom:16px}
+.sec{font-size:15px;font-weight:700;color:var(--accent);margin:16px 0 4px}
+a.item,.item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border);color:inherit;text-decoration:none;font-size:15px;line-height:1.5}
+.item:last-child{border-bottom:none}a.item:hover .t{color:var(--accent)}
+.n{color:var(--muted);min-width:20px;text-align:right}.t{font-weight:650}
+.src{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📰 yu 的热点榜</h1>
+<div class="sub" id="sub">加载中…</div>
+<div class="bar">
+<select id="dateSel" aria-label="选择日期"></select>
+<input id="q" type="search" placeholder="搜索往期条目…">
+</div>
+<div id="main"></div>
+<div class="foot">每条经多方来源核对，点击跳转最权威来源 · 板块与条数按当日重要性动态调整</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let dates=[],cache={};
+async function loadDay(d){
+  if(!cache[d]) cache[d]=await (await fetch('data/'+d+'.json')).json();
+  return cache[d];
+}
+function render(day,kw){
+  $('sub').textContent=day.date+' · '+day.weekday+(kw?' · 搜索结果':' · 点击条目看原文');
+  let html='';
+  for(const s of day.sections){
+    const items=s.items.filter(i=>!kw||(i.title+i.summary).toLowerCase().includes(kw));
+    if(!items.length)continue;
+    html+='<div class="card"><div class="sec">'+s.title+'</div>';
+    items.forEach((i,idx)=>{
+      const inner='<span class="n">'+(idx+1)+'</span><span><span class="t">'+i.title+'</span> — '+i.summary+'</span><span class="src">'+i.source+'</span>';
+      html+=i.url?'<a class="item" href="'+i.url+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="item">'+inner+'</div>';
+    });
+    html+='</div>';
+  }
+  $('main').innerHTML=html||'<div class="card"><p>没有匹配的条目。</p></div>';
+}
+async function show(){render(await loadDay($('dateSel').value),$ ('q').value.trim().toLowerCase());}
+(async()=>{
+  const m=await (await fetch('data/manifest.json')).json();
+  dates=m.dates.slice().sort().reverse();
+  $('dateSel').innerHTML=dates.map(d=>'<option value="'+d+'">'+d+'</option>').join('');
+  const want=new URLSearchParams(location.search).get('date');
+  if(want&&dates.includes(want))$('dateSel').value=want;
+  $('dateSel').onchange=show;$('q').oninput=show;
+  show();
+})();
+</script>
+</body>
+</html>
