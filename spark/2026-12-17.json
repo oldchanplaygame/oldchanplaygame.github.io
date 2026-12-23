@@ -2,7 +2,7 @@
  "body": [
   {
    "type": "p",
-   "text": "先做个小实验：你花 100 元买了电影票，看了半小时发现 it's terrible。继续坐着看完，还是起身走人？很多人会留下，理由是「票都买了」。But here's the thing：**那 100 元无论你走不走都回不来了**，它对接下来的决定不产生任何差别。唯一真正的问题是：剩下的一个半小时，坐在这里和去做别的事，which is worth more?"
+   "text": "先做个小实验：你花 100 元买了电影票，看了半小时发现烂透了，a total waste of time。继续坐着看完，还是起身走人？很多人会留下，理由是「票都买了」。但关键是：**那 100 元无论你走不走都回不来了**，它对接下来的决定不产生任何差别。唯一真正的问题是：剩下的一个半小时，坐在这里和去做别的事，哪个更 worth it？"
   },
   {
    "type": "h",
@@ -10,11 +10,11 @@
   },
   {
    "type": "p",
-   "text": "**Sunk cost（沉没成本）**是已经花掉、无法收回的钱、时间或精力。**Opportunity cost（机会成本）**是你做这个选择时放弃的、最好的那个替代方案的价值。圣路易斯联储的说法很直白：sunk costs are already incurred and cannot be recovered; opportunity cost is the value of the next-best alternative。决策时只该看后者——因为前者在所有选项里都一样，it cannot distinguish which option is better。把沉没成本算进决策、为了「不浪费已投入的」而继续，就是 sunk cost fallacy。"
+   "text": "**Sunk cost（沉没成本）**是已经花掉、无法收回的钱、时间或精力。**Opportunity cost（机会成本）**是你做这个选择时放弃的、最好的那个替代方案的价值。圣路易斯联储的说法很直白：sunk cost 已经发生、不可回收；opportunity cost 是 next-best alternative 的价值。决策时只该看后者——因为前者在所有选项里都一样，它区分不了哪个 option 更好。把沉没成本算进决策、为了「不浪费已投入的」而继续，就是 sunk cost fallacy。"
   },
   {
    "type": "p",
-   "text": "它为什么这么难戒？Because quitting feels like admitting the investment was wasted，而继续则保留了翻盘的幻想。Arkes 与 Blumer 1985 年的经典实验里，学生宁愿去自己更不喜欢、但票价更贵的滑雪旅行——just because it cost more, and skipping it felt like a bigger loss。"
+   "text": "它为什么这么难戒？因为放弃感觉像承认这笔 investment 打了水漂，而继续则保留了翻盘的幻想。Arkes 与 Blumer 1985 年的经典实验里，学生宁愿去自己更不喜欢、但票价更贵的滑雪旅行——只因为它 cost more，放弃感觉亏得更大。"
   },
   {
    "type": "h",
@@ -22,15 +22,15 @@
   },
   {
    "type": "p",
-   "text": "反过来，opportunity cost 最容易被漏算的地方恰恰是「免费」：free lunch 的机会成本是你本可以用这段时间做的事；免费 VPS 的机会成本是等待、折腾和不确定性占用的注意力；自己收拾屋子的机会成本是那段时间本可以用来休息。**A price of zero does not mean a cost of zero**——只要资源（时间、注意力、额度）有限，用在这里就意味着不用在别处。"
+   "text": "反过来，opportunity cost 最容易被漏算的地方恰恰是「免费」：free lunch 的机会成本是你本可以用这段时间做的事；免费 VPS 的机会成本是等待、折腾和不确定性占用的注意力；自己收拾屋子的机会成本是那段时间本可以用来休息。**price 为零，不等于 cost 为零**——只要资源（时间、注意力、额度）有限，用在这里就意味着不用在别处。"
   },
   {
    "type": "p",
-   "text": "所以下次纠结「要不要继续」时，把问题换个问法：**If I were starting from scratch today, would I still choose this?** 如果答案是否定的，之前投入多少都不该改变结论——that part is already sunk。决策只看 windshield，不看 rear-view mirror。古罗马人把这种「已投入、回不了头」的决绝叫 alea iacta est——但决策时真正该问的，恰恰是骰子掷下之后，接下来怎么走最划算。"
+   "text": "所以下次纠结「要不要继续」时，把问题换个问法：**如果今天 from scratch 开始，我还会选它吗？** 如果答案是否定的，之前投入多少都不该改变结论——那部分 already sunk 了。决策只看 windshield，不看 rear-view mirror。古罗马人把这种「已投入、回不了头」的决绝叫 alea iacta est——但决策时真正该问的，恰恰是骰子掷下之后，接下来怎么走最划算。"
   }
  ],
  "date": "2026-12-17",
- "lead": "「都已经投入这么多了，放弃太可惜」——this sentence has a name in economics, and it's almost always wrong.",
+ "lead": "「都已经投入这么多了，放弃太可惜」——这句话在 economics 里有个名字，而且 almost always wrong。",
  "questions": [
   {
    "answer": "不应该。票价是沉没成本，走或留都回不来，在所有选项里相同，无法区分哪个更好；该比较的是剩余时间坐在这里与做别的事哪个更值（机会成本）。",
