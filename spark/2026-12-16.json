@@ -26,7 +26,7 @@
   },
   {
    "type": "p",
-   "text": "跨学科看一眼：spam filtering、医学筛查、法庭上的 DNA evidence、AI 模型的 classification threshold，用的都是同一套账。Whoever asks \"what's the base rate?\" first, gets scared less and misses less."
+   "text": "跨学科看一眼：spam filtering、医学筛查、法庭上的 DNA evidence、AI 模型的 classification threshold，用的都是同一套账。Whoever asks \"what's the base rate?\" first, gets scared less and misses less.用粤语讲就是：唔好自己吓自己，先把基率算清楚再惊未迟。"
   }
  ],
  "date": "2026-12-16",
@@ -56,5 +56,11 @@
   }
  ],
  "title": "贝叶斯思维：新证据该把你的判断推多远",
- "weekday": "星期三"
+ "weekday": "星期三",
+ "glossary": [
+  {
+   "term": "唔好自己吓自己",
+   "note": "粤语（m4 hou2 zi6 gei2 haak3 zi6 gei2）：不要自己吓自己。唔好=不要，吓=吓唬。"
+  }
+ ]
 }
