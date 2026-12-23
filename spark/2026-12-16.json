@@ -1,1 +1,60 @@
-{"body":[{"text":"假设一个检测非常准：真有问题时 99% 会报警，没问题时只有 5% 误报。现在它报警了——真有问题的概率是 99% 吗？大多数人会点头，但正确答案可能只有约 2%。差的不是检测的准确度，而是你漏掉了一个数字：**这件事本来有多罕见**。","type":"p"},{"text":"三个词就够了：prior、likelihood、posterior","type":"h"},{"text":"贝叶斯定理说的是：**posterior ∝ likelihood × prior**。prior（先验）是看到证据之前你对这件事的判断；likelihood（似然）是「如果假设成立，看到这个证据有多正常」；posterior（后验）是更新之后的新判断。关键在分母里藏着的另一半：**如果假设不成立，看到同样证据的概率有多大**。证据的价值不取决于它多符合你的猜测，而取决于它在两种解释下出现的概率之比。","type":"p"},{"text":"拿上面的检测算一遍：假设 100,000 人里只有 100 人真有问题（prior = 0.1%）。检测能抓出其中 99 人；但剩下 99,900 个健康人里，5% 误报就是 4,995 人。报警的人一共 5,094 个，真有问题的只占约 2%。检测没变差，是**健康人的基数太大，误报在数量上淹没了真报**。这叫 base-rate fallacy（基率谬误）：忽略事情本身的常见程度，把检测准确度直接当成结论可信度。","type":"p"},{"text":"回到你的邮箱","type":"h"},{"text":"「Mac 异地登录」这类安全提醒就是同构的问题：账号真被盗是低概率事件（prior 低），而你自己换设备、用代理、浏览器更新都可能触发提醒（假设不成立时证据也不罕见）。所以单条提醒的 posterior 并不高，值得看一眼、但不值得恐慌。反过来，如果同时出现改密码邮件、陌生设备加陌生国家、你从未用过的应用授权——三条独立证据叠加，likelihood 之比连乘，posterior 就会迅速冲高。这正是排查问题时「先拿日志证据、再动手」的数学版：**不要问证据符不符合我的猜测，要问它在别的解释下有多罕见**。","type":"p"},{"text":"跨学科看一眼：垃圾邮件过滤、医学筛查、法庭上的 DNA 证据、AI 模型的分类阈值，用的都是同一套账。谁先问一句「基率是多少」，谁就少被吓唬、也少漏掉真信号。","type":"p"}],"date":"2026-12-16","lead":"收到一条「异地登录」提醒时，你的第一反应是紧张还是无所谓？这个反应背后，其实藏着一个可以算清楚的问题。","questions":[{"answer":"C，约 2%。健康人群基数巨大，5% 的误报在数量上远超真阳性，阳性结果里绝大多数是误报。这就是忽略基率（prior）的代价。","q":"一种病发病率 0.1%，检测灵敏度 99%、误报率 5%。检测阳性后真患病的概率更接近：A. 99%；B. 50%；C. 2%。选哪个？"},{"answer":"「假设成立时看到这条证据的概率」与「假设不成立时看到同样证据的概率」之比。只看前者、不看后者，证据再符合猜测也可能毫无区分力。","q":"判断一条证据的价值，关键比较的是哪两个概率？"},{"answer":"独立证据的似然比会连乘：每条证据都把 posterior 往上推一截，叠加后判断会迅速从「大概没事」翻到「几乎确定」，而不是简单相加。","q":"三条互相独立的异常证据同时出现，为什么比单条证据可怕得多？"}],"sources":[{"label":"Stanford Encyclopedia of Philosophy：Bayesian Epistemology","url":"https://plato.stanford.edu/archIves/spr2008/entries/epistemology-bayesian/"},{"label":"Bayes' Theorem: Updating Beliefs（基率谬误的数值例子）","url":"https://profsarthak.github.io/quant-social-scientist/content/01-foundations/bayes-theorem.html"}],"title":"贝叶斯思维：新证据该把你的判断推多远","weekday":"星期三"}
+{
+ "body": [
+  {
+   "type": "p",
+   "text": "先来一个 thought experiment：假设一个检测非常准，sensitivity（灵敏度）99%，false positive rate（误报率）只有 5%。现在它报警了——真有问题的概率是 99% 吗？大多数人会点头，but the correct answer might be around 2%。差的不是检测的准确度，而是你漏掉了一个数字：**这件事本来有多罕见**，也就是 base rate（基率）。"
+  },
+  {
+   "type": "h",
+   "text": "Three words: prior, likelihood, posterior"
+  },
+  {
+   "type": "p",
+   "text": "Bayes' theorem 说的是：**posterior ∝ likelihood × prior**。prior 是看到证据之前你对这件事的判断；likelihood 是「if the hypothesis is true, how likely is this evidence」；posterior 是更新之后的新判断。关键在分母里藏着的另一半：**如果假设不成立，看到同样证据的概率有多大**。证据的价值不取决于它多符合你的猜测，而取决于它在两种解释下出现的概率之比——the likelihood ratio。"
+  },
+  {
+   "type": "p",
+   "text": "Let's do the math：100,000 人里只有 100 人真有问题（prior = 0.1%）。检测能抓出其中 99 人；但剩下 99,900 个健康人里，5% 误报就是 4,995 人。报警的一共 5,094 个，真有问题的只占约 2%。检测没变差，是 **the healthy majority is so large that false alarms outnumber true ones**。这叫 base-rate fallacy（基率谬误）：忽略事情本身的常见程度，把检测准确度直接当成结论可信度。"
+  },
+  {
+   "type": "h",
+   "text": "Back to your inbox"
+  },
+  {
+   "type": "p",
+   "text": "「Mac 异地登录」这类 security alert 就是同构的问题：账号真被盗是 low-probability event（prior 低），而你自己换设备、用代理、浏览器更新都可能触发提醒（假设不成立时证据也不罕见）。所以单条提醒的 posterior 并不高，worth a look, but not worth panicking。反过来，如果同时出现改密码邮件、陌生设备加陌生国家、从未用过的应用授权——three independent pieces of evidence，likelihood ratio 连乘，posterior 就会迅速冲高。这正是排查问题时「先拿日志证据、再动手」的数学版：**don't ask whether the evidence fits your guess; ask how rare it would be under the alternative**。"
+  },
+  {
+   "type": "p",
+   "text": "跨学科看一眼：spam filtering、医学筛查、法庭上的 DNA evidence、AI 模型的 classification threshold，用的都是同一套账。Whoever asks \"what's the base rate?\" first, gets scared less and misses less."
+  }
+ ],
+ "date": "2026-12-16",
+ "lead": "收到一条「异地登录」提醒时，你的第一反应是 panic 还是 whatever？这个反应背后，其实藏着一个可以算清楚的问题——and the answer is not what you think.",
+ "questions": [
+  {
+   "answer": "C，约 2%。健康人群基数巨大，5% 的误报在数量上远超真阳性，阳性结果里绝大多数是误报。这就是忽略基率（prior）的代价。",
+   "q": "一种病发病率 0.1%，检测灵敏度 99%、误报率 5%。检测阳性后真患病的概率更接近：A. 99%；B. 50%；C. 2%。选哪个？"
+  },
+  {
+   "answer": "「假设成立时看到这条证据的概率」与「假设不成立时看到同样证据的概率」之比。只看前者、不看后者，证据再符合猜测也可能毫无区分力。",
+   "q": "判断一条证据的价值，关键比较的是哪两个概率？"
+  },
+  {
+   "answer": "独立证据的似然比会连乘：每条证据都把 posterior 往上推一截，叠加后判断会迅速从「大概没事」翻到「几乎确定」，而不是简单相加。",
+   "q": "三条互相独立的异常证据同时出现，为什么比单条证据可怕得多？"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Stanford Encyclopedia of Philosophy：Bayesian Epistemology",
+   "url": "https://plato.stanford.edu/archIves/spr2008/entries/epistemology-bayesian/"
+  },
+  {
+   "label": "Bayes' Theorem: Updating Beliefs（基率谬误的数值例子）",
+   "url": "https://profsarthak.github.io/quant-social-scientist/content/01-foundations/bayes-theorem.html"
+  }
+ ],
+ "title": "贝叶斯思维：新证据该把你的判断推多远",
+ "weekday": "星期三"
+}
