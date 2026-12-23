@@ -2,7 +2,7 @@
  "body": [
   {
    "type": "p",
-   "text": "任何提醒系统都在做同一道判断题：is the evidence strong enough to raise the alarm? 结果只有四种：真有事且报了（hit，命中）、真有事没报（miss，漏报）、没事却报了（false alarm，误报）、没事也没报（correct rejection，正确沉默）。**Signal detection theory（信号检测论）**的核心洞见是：这四格由两个互不相干的量决定，mix them up and you'll tune forever without improving anything。"
+   "text": "任何提醒系统都在做同一道判断题：evidence 够不够强，要不要 raise the alarm？ 结果只有四种：真有事且报了（hit，命中）、真有事没报（miss，漏报）、没事却报了（false alarm，误报）、没事也没报（correct rejection，正确沉默）。**Signal detection theory（信号检测论）**的核心洞见是：这四格由两个互不相干的量决定，混为一谈就会越调越糊涂，tune forever 也没用。"
   },
   {
    "type": "h",
@@ -10,11 +10,11 @@
   },
   {
    "type": "p",
-   "text": "第一个旋钮叫 **d′ (sensitivity，敏感度)**：信号和噪声本身有多容易区分——预报模型准不准、数据质量好不好。d′ 越大，hit rate 和 false alarm rate 可以同时改善。第二个旋钮叫 **criterion（判定阈值）**：证据要多强你才肯说「是」。阈值调低，hits 和 false alarms **一起**上升；阈值调高，两者一起下降。**Moving the threshold only trades misses for false alarms; it can never reduce both**——能同时减少两者的，只有提高 d′，也就是 better evidence。"
+   "text": "第一个旋钮叫 **d′ (sensitivity，敏感度)**：信号和噪声本身有多容易区分——预报模型准不准、数据质量好不好。d′ 越大，hit rate 和 false alarm rate 可以同时改善。第二个旋钮叫 **criterion（判定阈值）**：证据要多强你才肯说「是」。阈值调低，hits 和 false alarms **一起**上升；阈值调高，两者一起下降。**挪 threshold 只是在 misses 和 false alarms 之间做 trade-off，永远不能同时减少两者**——能同时减少两者的，只有提高 d′，也就是 better evidence。"
   },
   {
    "type": "p",
-   "text": "那阈值该放哪？由两种错误的 cost ratio 决定。Smoke alarms 的阈值极低，因为误报的代价是一分钟烦躁，漏报的代价是一栋房子。带伞提醒同理：误报的代价是多带一把伞，漏报的代价是长距离通勤淋成落汤鸡——the costs are asymmetric，所以「降雨概率 30–40% 也提醒」不是预报不准，而是 **the threshold is correctly placed given the costs**。反过来，如果提醒太频繁、烦到被关掉通知，误报的真实代价就涨上来了，阈值该往回挪。"
+   "text": "那阈值该放哪？由两种错误的 cost ratio 决定。Smoke alarms 的阈值极低，因为误报的代价是一分钟烦躁，漏报的代价是一栋房子。带伞提醒同理：误报的代价是多带一把伞，漏报的代价是长距离通勤淋成落汤鸡——两种错误的 costs 高度 asymmetric，所以「降雨概率 30–40% 也提醒」不是预报不准，而是 **threshold 是按 costs 正确放低的**。反过来，如果提醒太频繁、烦到被关掉通知，误报的真实代价就涨上来了，阈值该往回挪。"
   },
   {
    "type": "h",
@@ -22,11 +22,11 @@
   },
   {
    "type": "p",
-   "text": "以后看到任何「accuracy 提升了」的宣传，先拆开问：did d′ actually increase, or did someone just move the threshold? 垃圾邮件过滤、医学筛查、安检、AI content moderation，全是同一张四格表。**First ask about the costs, then set the threshold; to improve both sides at once, improve the evidence itself.**法庭上 in dubio pro reo（疑罪从无）就是把阈值故意放得极高：宁可放过，不可错判——因为两种错误的代价，在那里恰好反过来。"
+   "text": "以后看到任何「accuracy 提升了」的宣传，先拆开问：是 d′ 真的 increase 了，还是只是 move 了 threshold？ 垃圾邮件过滤、医学筛查、安检、AI content moderation，全是同一张四格表。**先问 costs，再定 threshold；想两头都好，只能 improve the evidence itself。**法庭上 in dubio pro reo（疑罪从无）就是把阈值故意放得极高：宁可放过，不可错判——因为两种错误的代价，在那里恰好反过来。"
   }
  ],
  "date": "2026-12-21",
- "lead": "带伞提醒「宁可误报不漏报」——behind that one sentence is a whole mathematics of thresholds.",
+ "lead": "带伞提醒「宁可误报不漏报」——这句话背后是一整套 threshold 的数学。",
  "questions": [
   {
    "answer": "A。挪阈值只是在漏报和误报之间交换：阈值越低，报得越多，命中和误报一起上升；想同时减少两者只能提高敏感度 d′（更好的证据）。",
