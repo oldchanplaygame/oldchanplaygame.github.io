@@ -1,1 +1,80 @@
-{"body":[{"text":"你的 Oracle 抢机脚本已经试了几百次，每次收到一句 no capacity，就等几分钟再试。这看起来是纯粹的运气问题，但里面藏着分布式系统最核心的一个难题。","type":"p"},{"text":"先想一个反问：如果某次请求发出去之后**超时了**，你没收到任何回复——这时实例到底创建了没有？","type":"p"},{"text":"答案是：**不知道**。可能是请求根本没到 Oracle，也可能是 Oracle 已经把实例建好了、只是回复在路上丢了。这两种情况在你这边看起来一模一样，但处理方式完全相反：前者该重试，后者重试就会建出第二台实例，轻则占掉免费额度，重则（如果你以后升了 PAYG）直接产生账单。","type":"p"},{"text":"exactly-once：难的不是发送，而是效果","type":"h"},{"text":"这就是为什么业界说：at-most-once（最多执行一次，只发一次请求）和 at-least-once（至少执行一次，一直重试到确认成功）都容易，**exactly-once（恰好执行一次）的效果很难**。注意措辞：难的不是「发送恰好一次」——网络不可靠，发送次数你控制不了；能追求的是「**效果**恰好一次」。","type":"p"},{"text":"实现这个效果的钥匙叫**幂等性（idempotency）**：同一个操作执行一次和执行多次，最终结果相同。生活里电梯按钮就是幂等的——按十次和按一次，电梯都只来一趟；而往汤里加盐不是幂等的，加十次就齁了。技术上，客户端给每次操作生成一个唯一的 idempotency key，重试时带**同一个** key，服务端发现这个 key 处理过，就直接返回上次的结果，不再重复执行。支付公司 Stripe 就是这么做的：连接出错时带着同一个 key 重试，不会重复扣款或重复建单。","type":"p"},{"text":"回头看你的脚本","type":"h"},{"text":"其实你已经无意识地在用这个思想了：watchdog 重启脚本时，先检查 success.json 在不在，在就直接进入扩容阶段、不重复抢机——这就是一个本地版的幂等守卫。但它有个盲区：如果实例建好了、success.json 还没来得及写脚本就挂了，重启后它会以为没抢到。更完整的设计是重试前先**对账（reconciliation）**：去 Oracle 查一遍有没有同名实例已经存在，用服务端的真实状态校准本地记录。这正是「先拿证据确认根源，再动手」这条规矩，在系统设计里的版本。","type":"p"},{"text":"重试风暴：好心办坏事的正反馈","type":"h"},{"text":"最后一个跨学科联想：重试本身也可能变成灾难。如果一千个客户端同时失败、又都约好 60 秒后同时重试，服务端刚恢复就被这一波同步重试再次打垮，然后大家再同步重试……这叫 retry storm（重试风暴），本质和银行挤兑、堵车时所有人同时变道是同一种正反馈崩溃。Google SRE 的解法是 exponential backoff + jitter：重试间隔逐次翻倍，再加一点随机抖动，把人群打散。脚本里「3.5–5 分钟随机间隔、遇 429 自动退避」，其实已经摸到这个原则的边了——今天这篇，就是把凭直觉做对的事情，变成能说出名字的原理。","type":"p"}],"date":"2026-12-23","lead":"你已经会让脚本自动重试、遇 429 退避、watchdog 保活。今天往前一步：当请求超时、没有回复时，系统到底发生了什么？","questions":[{"answer":"C，无法确定。请求可能没到达服务端，也可能已执行成功、只是回复丢失——两种情况在客户端看来完全一样。这正是 exactly-once 效果难实现的原因，也是重试前需要幂等或对账的根本理由。","q":"脚本发创建请求后超时、没收到回复。此时实例状态是：A. 肯定没建好；B. 肯定建好了；C. 无法确定。选哪个？"},{"answer":"用同一个 key。服务端靠 key 识别「这是同一次操作的重试」，直接返回第一次的结果而不重复执行；换新 key 等于告诉服务端这是一笔新操作，就会再扣一次。","q":"支付请求超时后重试，用**同一个** idempotency key 和**换一个新** key，哪个能避免重复扣款？为什么？"},{"answer":"方案乙。固定间隔会让 1000 个客户端在同一瞬间一起重试，形成同步冲击波（retry storm）；backoff 拉长间隔、jitter 把重试时刻随机打散，瞬时压力小得多，服务端才有机会恢复。","q":"1000 个客户端同时失败。方案甲：全部固定 60 秒后重试；方案乙：exponential backoff + jitter。哪个对服务端的瞬时压力更小？"}],"sources":[{"label":"AWS Well-Architected：让变更操作幂等（REL04-BP04）","url":"https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html"},{"label":"Stripe 官方文档：Idempotent requests","url":"https://docs.stripe.com/api/idempotent_requests?lang=python"},{"label":"Google Cloud Blog：如何避免自找的 DDoS（backoff 与 jitter）","url":"https://cloud.google.com/blog/products/gcp/how-to-avoid-a-self-inflicted-ddos-attack-cre-life-lessons"},{"label":"纽约州教育厅：Zone of Proximal Development 专题简报","url":"https://www.nysed.gov/bilingual-ed/topic-brief-4-zone-proximal-development-affirmative-perspective-teaching-ells-and-mls"}],"title":"重试的真正难题，不是「失败了再试」，而是「不知道到底成没成」","weekday":"星期三"}
+{
+ "body": [
+  {
+   "type": "p",
+   "text": "一个抢免费云服务器容量的脚本已经试了几百次，每次收到一句 no capacity，就等几分钟再试。It looks like pure luck，但里面藏着 distributed systems 最核心的一个难题。"
+  },
+  {
+   "type": "p",
+   "text": "先想一个反问：如果某次请求发出去之后**超时了（timed out）**，你没收到任何回复——这时实例到底创建了没有？"
+  },
+  {
+   "type": "p",
+   "text": "答案是：**nobody knows**。可能是请求根本没到服务端，也可能是服务端已经把实例建好了、只是回复在路上丢了。These two situations look identical from the client side，但处理方式完全相反：前者该重试，后者重试就会建出第二台实例，轻则占掉免费额度，重则直接产生账单。"
+  },
+  {
+   "type": "h",
+   "text": "Exactly-once: it's the effect, not the sending"
+  },
+  {
+   "type": "p",
+   "text": "这就是为什么业界说：at-most-once（最多执行一次，只发一次请求）和 at-least-once（至少执行一次，一直重试到确认成功）都容易，**exactly-once 的效果很难**。注意措辞：难的不是「sending exactly once」——网络不可靠，发送次数你控制不了；能追求的是「**effect** exactly once」。"
+  },
+  {
+   "type": "p",
+   "text": "实现这个效果的钥匙叫 **idempotency（幂等性）**：the same operation, executed once or many times, produces the same result。生活里电梯按钮就是幂等的——按十次和按一次，电梯都只来一趟；而往汤里加盐不是幂等的，加十次就齁了。技术上，客户端给每次操作生成一个唯一的 idempotency key，重试时带**同一个** key，服务端发现这个 key 处理过，就直接返回上次的结果，no duplicate execution。支付公司 Stripe 就是这么做的：连接出错时带着同一个 key 重试，不会重复扣款或重复建单。"
+  },
+  {
+   "type": "h",
+   "text": "Back to the script"
+  },
+  {
+   "type": "p",
+   "text": "其实这类脚本通常已经无意识地在用这个思想了：watchdog 重启时，先检查本地的 success 记录在不在，在就直接进入下一阶段、不重复创建——that's a local idempotency guard。但它有个盲区：如果实例建好了、本地记录还没来得及写进程就挂了，重启后它会以为没抢到。更完整的设计是重试前先 **reconciliation（对账）**：去服务端查一遍有没有同名实例已经存在，用真实状态校准本地记录。这正是「先拿证据确认根源，再动手」这条规矩，in system-design form。"
+  },
+  {
+   "type": "h",
+   "text": "Retry storms: when good intentions backfire"
+  },
+  {
+   "type": "p",
+   "text": "最后一个跨学科联想：retry 本身也可能变成灾难。如果一千个客户端同时失败、又都约好 60 秒后同时重试，服务端刚恢复就被这一波同步重试再次打垮，然后大家再同步重试……这叫 retry storm（重试风暴），本质和 bank run（银行挤兑）、堵车时所有人同时变道是同一种 positive feedback collapse。Google SRE 的解法是 exponential backoff + jitter：重试间隔逐次翻倍，再加一点随机抖动，spread the crowd out。脚本里「随机间隔、遇 429 自动退避」，其实已经摸到这个原则的边了——today's piece is about turning intuition into a principle you can name."
+  }
+ ],
+ "date": "2026-12-23",
+ "lead": "你已经会让脚本 auto-retry、遇 429 backoff、watchdog 保活。Today, one step further：当请求超时、没有回复时，系统到底发生了什么？",
+ "questions": [
+  {
+   "answer": "C，无法确定。请求可能没到达服务端，也可能已执行成功、只是回复丢失——两种情况在客户端看来完全一样。这正是 exactly-once 效果难实现的原因，也是重试前需要幂等或对账的根本理由。",
+   "q": "脚本发创建请求后超时、没收到回复。此时实例状态是：A. 肯定没建好；B. 肯定建好了；C. 无法确定。选哪个？"
+  },
+  {
+   "answer": "用同一个 key。服务端靠 key 识别「这是同一次操作的重试」，直接返回第一次的结果而不重复执行；换新 key 等于告诉服务端这是一笔新操作，就会再扣一次。",
+   "q": "支付请求超时后重试，用**同一个** idempotency key 和**换一个新** key，哪个能避免重复扣款？为什么？"
+  },
+  {
+   "answer": "方案乙。固定间隔会让 1000 个客户端在同一瞬间一起重试，形成同步冲击波（retry storm）；backoff 拉长间隔、jitter 把重试时刻随机打散，瞬时压力小得多，服务端才有机会恢复。",
+   "q": "1000 个客户端同时失败。方案甲：全部固定 60 秒后重试；方案乙：exponential backoff + jitter。哪个对服务端的瞬时压力更小？"
+  }
+ ],
+ "sources": [
+  {
+   "label": "AWS Well-Architected：让变更操作幂等（REL04-BP04）",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html"
+  },
+  {
+   "label": "Stripe 官方文档：Idempotent requests",
+   "url": "https://docs.stripe.com/api/idempotent_requests?lang=python"
+  },
+  {
+   "label": "Google Cloud Blog：如何避免自找的 DDoS（backoff 与 jitter）",
+   "url": "https://cloud.google.com/blog/products/gcp/how-to-avoid-a-self-inflicted-ddos-attack-cre-life-lessons"
+  },
+  {
+   "label": "纽约州教育厅：Zone of Proximal Development 专题简报",
+   "url": "https://www.nysed.gov/bilingual-ed/topic-brief-4-zone-proximal-development-affirmative-perspective-teaching-ells-and-mls"
+  }
+ ],
+ "title": "重试的真正难题，不是「失败了再试」，而是「不知道到底成没成」",
+ "weekday": "星期三"
+}
