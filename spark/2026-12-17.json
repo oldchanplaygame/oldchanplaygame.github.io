@@ -26,7 +26,7 @@
   },
   {
    "type": "p",
-   "text": "所以下次纠结「要不要继续」时，把问题换个问法：**If I were starting from scratch today, would I still choose this?** 如果答案是否定的，之前投入多少都不该改变结论——that part is already sunk。决策只看 windshield，不看 rear-view mirror。"
+   "text": "所以下次纠结「要不要继续」时，把问题换个问法：**If I were starting from scratch today, would I still choose this?** 如果答案是否定的，之前投入多少都不该改变结论——that part is already sunk。决策只看 windshield，不看 rear-view mirror。古罗马人把这种「已投入、回不了头」的决绝叫 alea iacta est——但决策时真正该问的，恰恰是骰子掷下之后，接下来怎么走最划算。"
   }
  ],
  "date": "2026-12-17",
@@ -56,5 +56,11 @@
   }
  ],
  "title": "沉没成本与机会成本：一个看后视镜，一个看挡风玻璃",
- "weekday": "星期四"
+ "weekday": "星期四",
+ "glossary": [
+  {
+   "term": "alea iacta est",
+   "note": "拉丁语，读作「阿-雷-阿 雅克-塔 埃斯特」：骰子已经掷下。相传凯撒渡过卢比孔河时所说，比喻决定已下、无法回头。"
+  }
+ ]
 }
