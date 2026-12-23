@@ -22,7 +22,7 @@
   },
   {
    "type": "p",
-   "text": "路上也一样：一条路每小时通过 600 辆车、每辆车在路上平均 30 分钟，路面上平均就有 300 辆车；车流密度和通行时间被这条定律绑在一起，堵车时 W 变长，L 必然堆高，反过来又拖慢 W——a positive feedback loop 的入口。手表充电、server requests、医院床位，全是同一本账：**if you want shorter waits, first count how much is already in the system**。"
+   "text": "路上也一样：一条路每小时通过 600 辆车、每辆车在路上平均 30 分钟，路面上平均就有 300 辆车；车流密度和通行时间被这条定律绑在一起，堵车时 W 变长，L 必然堆高，反过来又拖慢 W——a positive feedback loop 的入口。手表充电、server requests、医院床位，全是同一本账：**if you want shorter waits, first count how much is already in the system**。系统里压的东西少了，日子自然巴适。"
   }
  ],
  "date": "2026-12-20",
@@ -52,5 +52,11 @@
   }
  ],
  "title": "Little 定律：一个公式管住排队、通勤和你的待办清单",
- "weekday": "星期日"
+ "weekday": "星期日",
+ "glossary": [
+  {
+   "term": "巴适",
+   "note": "四川方言：舒服、安逸、妥帖。如「巴适得板」就是舒服极了。"
+  }
+ ]
 }
