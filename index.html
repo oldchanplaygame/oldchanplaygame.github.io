@@ -108,6 +108,17 @@ a.item:hover .t{color:var(--accent)}
   padding:11px 20px;font-size:14px;cursor:pointer;letter-spacing:.06em}
 .ans-btn:hover{opacity:.9}
 .empty{text-align:center;color:var(--muted);padding:44px 0;font-size:14.5px;line-height:2}
+/* ---------- prev / next day ---------- */
+.daynav{display:flex;gap:12px;margin-top:20px}
+.daynav a{flex:1;display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);transition:border-color .18s ease,transform .18s ease}
+.daynav a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.daynav .dir{font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:5px}
+.daynav .d{font-size:15px;font-weight:650}
+.daynav .next{text-align:right}
+.daynav .off{flex:1;border:1px dashed var(--border);border-radius:16px;padding:14px 18px;
+  color:var(--muted);opacity:.55}
+.daynav .off.next{text-align:right}
 </style>
 </head>
 <body>
@@ -173,6 +184,16 @@ function bindDatePicker(id,dates,current,onPick){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')cal.hidden=true;});
 }
 
+/* ---------- prev / next day nav (dates sorted desc) ---------- */
+function dayNavHTML(dates,current,routeName){
+  const i=dates.indexOf(current);
+  const prev=dates[i+1],next=dates[i-1];
+  const cell=(d,dir,cls)=>d
+    ?'<a class="'+cls+'" href="#/'+routeName+'/'+d+'"><div class="dir">'+dir+'</div><div class="d">'+esc(d)+' '+weekdayOf(d)+'</div></a>'
+    :'<div class="off '+cls+'"><div class="dir">'+dir+'</div><div class="d">没有了</div></div>';
+  return '<nav class="daynav">'+cell(prev,'← 上一天','prev')+cell(next,'下一天 →','next')+'</nav>';
+}
+
 /* ---------- pages ---------- */
 function renderHome(){
   const hot=store.hot.dates[0],spark=store.spark.dates[0];
@@ -202,6 +223,7 @@ async function renderHotlist(date){
     +'<div class="bar">'+datePickerHTML('hot',current)
     +'<input id="q" type="search" placeholder="搜索这一天的条目…"></div>'
     +'<div id="main"></div>'
+    +dayNavHTML(dates,current,'hotlist')
     +'<div class="foot">每条经多方来源核对，点击跳转最权威来源 · 板块与条数按当日重要性动态调整</div>';
   document.title='每日热榜 · 果壳里的魚🐟';
   bindDatePicker('hot',dates,current,d=>{location.hash='#/hotlist/'+d;});
@@ -235,6 +257,7 @@ async function renderSpark(date){
     +'<div class="sub">'+esc(current)+' · '+weekdayOf(current)+' · 沿最近发展区，往外推一步</div>'
     +'<div class="bar">'+datePickerHTML('spark',current)+'</div>'
     +'<div id="main"><div class="empty">加载中…</div></div>'
+    +dayNavHTML(dates,current,'spark')
     +'<div class="foot">关键观点附可核实来源 · 先自己想，再看参考答案</div>';
   document.title='灵光一现 · 果壳里的魚🐟';
   bindDatePicker('spark',dates,current,d=>{location.hash='#/spark/'+d;});
