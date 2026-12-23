@@ -133,11 +133,11 @@ const weekdayOf=ds=>['星期日','星期一','星期二','星期三','星期四'
 
 const store={hot:{dates:[],cache:{}},spark:{dates:[],cache:{}}};
 async function loadManifest(kind,path){
-  try{const m=await (await fetch(path+'manifest.json')).json();
+  try{const m=await (await fetch(path+'manifest.json',{cache:'no-cache'})).json();
     store[kind].dates=(m.dates||[]).slice().sort().reverse();}catch(e){store[kind].dates=[];}
 }
 async function loadDay(kind,path,d){
-  if(!store[kind].cache[d]) store[kind].cache[d]=await (await fetch(path+d+'.json')).json();
+  if(!store[kind].cache[d]) store[kind].cache[d]=await (await fetch(path+d+'.json',{cache:'no-cache'})).json();
   return store[kind].cache[d];
 }
 
