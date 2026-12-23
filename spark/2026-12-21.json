@@ -22,7 +22,7 @@
   },
   {
    "type": "p",
-   "text": "以后看到任何「accuracy 提升了」的宣传，先拆开问：did d′ actually increase, or did someone just move the threshold? 垃圾邮件过滤、医学筛查、安检、AI content moderation，全是同一张四格表。**First ask about the costs, then set the threshold; to improve both sides at once, improve the evidence itself.**"
+   "text": "以后看到任何「accuracy 提升了」的宣传，先拆开问：did d′ actually increase, or did someone just move the threshold? 垃圾邮件过滤、医学筛查、安检、AI content moderation，全是同一张四格表。**First ask about the costs, then set the threshold; to improve both sides at once, improve the evidence itself.**法庭上 in dubio pro reo（疑罪从无）就是把阈值故意放得极高：宁可放过，不可错判——因为两种错误的代价，在那里恰好反过来。"
   }
  ],
  "date": "2026-12-21",
@@ -52,5 +52,11 @@
   }
  ],
  "title": "信号检测论：误报和漏报，你只能选一个方向挪",
- "weekday": "星期一"
+ "weekday": "星期一",
+ "glossary": [
+  {
+   "term": "in dubio pro reo",
+   "note": "拉丁语法律格言：存疑时作有利于被告的解释，即「疑罪从无」。in dubio=在怀疑中，pro reo=为了被告。"
+  }
+ ]
 }
