@@ -38,7 +38,7 @@
   },
   {
    "type": "p",
-   "text": "最后一个跨学科联想：retry 本身也可能变成灾难。如果一千个客户端同时失败、又都约好 60 秒后同时重试，服务端刚恢复就被这一波同步重试再次打垮，然后大家再同步重试……这叫 retry storm（重试风暴），本质和 bank run（银行挤兑）、堵车时所有人同时变道是同一种 positive feedback collapse。Google SRE 的解法是 exponential backoff + jitter：重试间隔逐次翻倍，再加一点随机抖动，spread the crowd out。脚本里「随机间隔、遇 429 自动退避」，其实已经摸到这个原则的边了——today's piece is about turning intuition into a principle you can name."
+   "text": "最后一个跨学科联想：retry 本身也可能变成灾难。如果一千个客户端同时失败、又都约好 60 秒后同时重试，服务端刚恢复就被这一波同步重试再次打垮，然后大家再同步重试……这叫 retry storm（重试风暴），本质和 bank run（银行挤兑）、堵车时所有人同时变道是同一种 positive feedback collapse。Google SRE 的解法是 exponential backoff + jitter：重试间隔逐次翻倍，再加一点随机抖动，spread the crowd out。脚本里「随机间隔、遇 429 自动退避」，其实已经摸到这个原则的边了——today's piece is about turning intuition into a principle you can name.对服务端来说，带着同一个 key 的重试就是一场 déjà vu：见过，处理过，直接把上次的结果递回去。"
   }
  ],
  "date": "2026-12-23",
@@ -76,5 +76,11 @@
   }
  ],
  "title": "重试的真正难题，不是「失败了再试」，而是「不知道到底成没成」",
- "weekday": "星期三"
+ "weekday": "星期三",
+ "glossary": [
+  {
+   "term": "déjà vu",
+   "note": "法语，读作「德-雅-维」：似曾相识，觉得眼前场景以前经历过。字面意思是「已经见过」。"
+  }
+ ]
 }
