@@ -2,7 +2,7 @@
  "body": [
   {
    "type": "p",
-   "text": "先反问一句：想让一个行为最难戒掉，奖励应该 every single time 都给，还是 only sometimes？直觉说每次都给强化最强，实验结果恰恰相反。B. F. Skinner 的 operant conditioning（操作性条件反射）研究发现，**variable-ratio schedule（可变比率强化）**——在不可预测的次数之后给奖励——produces the highest response rate and the greatest resistance to extinction。老虎机就是教科书例子：平均每 N 次出一次奖，but you never know if the next pull is the one。"
+   "text": "先反问一句：想让一个行为最难戒掉，奖励应该 every single time 都给，还是 only sometimes？直觉说每次都给强化最强，实验结果恰恰相反。B. F. Skinner 的 operant conditioning（操作性条件反射）研究发现，**variable-ratio schedule（可变比率强化）**——在不可预测的次数之后给奖励——带来的 response rate 最高、resistance to extinction 也最强。老虎机就是教科书例子：平均每 N 次出一次奖，但你永远不知道 next pull 是不是中奖的那一次。"
   },
   {
    "type": "h",
@@ -10,7 +10,7 @@
   },
   {
    "type": "p",
-   "text": "原理不难懂：如果每次按按钮都出食，动物学到的是「button = food」；一旦食物停了，它很快发现规律变了，行为迅速消退（extinction）。但如果出食本来就时有时无，**\"no reward this time\" carries no new information**——它和过去无数次没出食的经历一模一样，于是行为可以持续成千上万次而不减弱。部分强化让消退变得难以察觉，这叫 partial reinforcement extinction effect。"
+   "text": "原理不难懂：如果每次按按钮都出食，动物学到的是「button = food」；一旦食物停了，它很快发现规律变了，行为迅速消退（extinction）。但如果出食本来就时有时无，**「这次没奖」不携带任何 new information**——它和过去无数次没出食的经历一模一样，于是行为可以持续成千上万次而不减弱。部分强化让消退变得难以察觉，这叫 partial reinforcement extinction effect。"
   },
   {
    "type": "p",
@@ -22,15 +22,15 @@
   },
   {
    "type": "p",
-   "text": "清晨叫门也是这个结构：如果每次叫都开门，the rule is clear，改起来反而快——连续几晚不开门，它很快确认新规律。但如果十次里有两次心软开门，you have personally trained it on a variable-ratio schedule：叫声不可预测地偶尔奏效，于是它会叫得更久、更执着，消退期被拉得极长。**Occasional giving in prolongs the behavior more than always giving in**——这是行为科学里最反直觉、也最实用的一条。"
+   "text": "清晨叫门也是这个结构：如果每次叫都开门，规则很 clear，改起来反而快——连续几晚不开门，它很快确认新规律。但如果十次里有两次心软开门，你亲手把它训练成了 variable-ratio schedule 模式：叫声不可预测地偶尔奏效，于是它会叫得更久、更执着，消退期被拉得极长。**偶尔的 giving in，比一直 giving in 更能延长行为**——这是行为科学里最反直觉、也最实用的一条。"
   },
   {
    "type": "p",
-   "text": "所以想戒掉一个行为（yours or the cat's），关键不是奖励给多少，而是**让规则变得可预测**：要么每次都给，要么每次都不给。The middle ground is where habits live.粤语有个词形容这种状态很传神：心大心细——越是摇摆不定，行为越是被吊着不肯消退。"
+   "text": "所以想戒掉一个行为（yours or the cat's），关键不是奖励给多少，而是**让规则变得可预测**：要么每次都给，要么每次都不给。中间地带正是 habits 的温床。粤语有个词形容这种状态很传神：心大心细——越是摇摆不定，行为越是被吊着不肯消退。"
   }
  ],
  "date": "2026-12-18",
- "lead": "Slot machines、刷不完的 feed、清晨在门口叫的猫——behind all of them is the same reinforcement schedule.",
+ "lead": "Slot machines、刷不完的 feed、清晨在门口叫的猫——背后是同一种 reinforcement schedule。",
  "questions": [
   {
    "answer": "B，可变比率强化。奖励不可预测时，「这次没奖」不提供新信息，行为在奖励停止后仍能持续很久；老虎机就是典型例子。",
