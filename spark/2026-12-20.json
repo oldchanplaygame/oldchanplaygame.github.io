@@ -10,11 +10,11 @@
   },
   {
    "type": "p",
-   "text": "大多数公式需要一堆假设，Little's Law 几乎不需要——it's essentially an accounting identity。直观理解：每个顾客在店里待的每一分钟，都为「店里人数」贡献一份；把所有人的停留时间加总再除以总时长，就得到平均人数。Know any two, and the third is locked in."
+   "text": "大多数公式需要一堆假设，Little's Law 几乎不需要——它本质上是个 accounting identity。直观理解：每个顾客在店里待的每一分钟，都为「店里人数」贡献一份；把所有人的停留时间加总再除以总时长，就得到平均人数。知道任意两个，第三个就 locked in。"
   },
   {
    "type": "p",
-   "text": "换个场景就是你的 to-do list：假设你平均每天新接 2 件事（λ=2），手头同时压着 10 件没做完（L=10），那么每件事从接手到完成的平均周期 W = L/λ = **5 天**。想让事情交付更快，只有两条路：减少同时在做的事（lower L），或提高完成速率（raise λ）。**Starting more things doesn't finish anything faster; it just stretches every cycle time proportionally**——这正是看板系统限制 WIP（work in progress，在制品数量）的数学依据。"
+   "text": "换个场景就是你的 to-do list：假设你平均每天新接 2 件事（λ=2），手头同时压着 10 件没做完（L=10），那么每件事从接手到完成的平均周期 W = L/λ = **5 天**。想让事情交付更快，只有两条路：减少同时在做的事（lower L），或提高完成速率（raise λ）。**多开坑不会让任何事更快完成，只会等比例 stretch 每件事的 cycle time**——这正是看板系统限制 WIP（work in progress，在制品数量）的数学依据。"
   },
   {
    "type": "h",
@@ -22,7 +22,7 @@
   },
   {
    "type": "p",
-   "text": "路上也一样：一条路每小时通过 600 辆车、每辆车在路上平均 30 分钟，路面上平均就有 300 辆车；车流密度和通行时间被这条定律绑在一起，堵车时 W 变长，L 必然堆高，反过来又拖慢 W——a positive feedback loop 的入口。手表充电、server requests、医院床位，全是同一本账：**if you want shorter waits, first count how much is already in the system**。系统里压的东西少了，日子自然巴适。"
+   "text": "路上也一样：一条路每小时通过 600 辆车、每辆车在路上平均 30 分钟，路面上平均就有 300 辆车；车流密度和通行时间被这条定律绑在一起，堵车时 W 变长，L 必然堆高，反过来又拖慢 W——a positive feedback loop 的入口。手表充电、server requests、医院床位，全是同一本账：**想缩短等待，先数数 system 里已经压了多少东西**。系统里压的东西少了，日子自然巴适。"
   }
  ],
  "date": "2026-12-20",
