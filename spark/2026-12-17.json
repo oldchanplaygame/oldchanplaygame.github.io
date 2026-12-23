@@ -1,1 +1,60 @@
-{"body":[{"text":"先做个小实验：你花 100 元买了电影票，看了半小时发现烂透了。继续坐着看完，还是起身走人？很多人会留下，理由是「票都买了」。但注意：**那 100 元无论你走不走都回不来了**。它对接下来的决定不产生任何差别——唯一真正的问题是：剩下的一个半小时，坐在这里和去做别的事，哪个更值？","type":"p"},{"text":"两个成本，方向相反","type":"h"},{"text":"**沉没成本（sunk cost）**是已经花掉、无法收回的钱、时间或精力。**机会成本（opportunity cost）**是你做这个选择时放弃的、最好的那个替代方案的价值。圣路易斯联储的说法很直白：沉没成本已经发生且不可回收；机会成本是次优选择的价值。决策时只该看后者——因为前者在所有选项里都一样，区分不了哪个选项更好。把沉没成本算进决策、为了「不浪费已投入的」而继续，就是 sunk cost fallacy（沉没成本谬误）。","type":"p"},{"text":"它为什么这么难戒？因为放弃在心理上等于承认之前的投入「白费了」，而继续则保留了翻盘的幻想。Arkes 与 Blumer 1985 年的经典实验里，学生宁愿去自己更不喜欢、但票价更贵的滑雪旅行——只因为它更贵、放弃更「亏」。","type":"p"},{"text":"免费的东西也有成本","type":"h"},{"text":"反过来，机会成本最容易被漏算的地方恰恰是「免费」：免费午餐的机会成本是你本可以用这段时间做的事；免费 VPS 的机会成本是等待、折腾和不确定性占用的注意力；自己收拾屋子的机会成本是那段时间本可以用来休息或做别的事。**价格为零，不等于成本为零**——只要资源（时间、注意力、额度）有限，用在这里就意味着不用在别处。","type":"p"},{"text":"所以下次纠结「要不要继续」时，把问题换个问法：**如果今天从零开始，我还会选它吗？**如果答案是否定的，之前投入多少都不该改变结论——那部分已经沉底了。决策只看挡风玻璃，不看后视镜。","type":"p"}],"date":"2026-12-17","lead":"「都已经投入这么多了，放弃太可惜」——这句话在经济学里有个名字，而且它几乎总是错的。","questions":[{"answer":"不应该。票价是沉没成本，走或留都回不来，在所有选项里相同，无法区分哪个更好；该比较的是剩余时间坐在这里与做别的事哪个更值（机会成本）。","q":"电影票已买且不能退，看到一半觉得无聊。决定去留时，票价应该算进去吗？为什么？"},{"answer":"是你为它投入的时间、注意力和等待所放弃的最好替代用途。例如等免费 VPS 抢机占用的注意力，本可以用在其他事情上——价格为零不等于成本为零。","q":"「免费」服务的机会成本是什么？举一个例子。"},{"answer":"「如果今天从零开始，我还会选它吗？」如果不会，之前的投入（沉没成本）不该改变结论。","q":"判断要不要继续一个已投入很多的项目，最关键的一句反问是什么？"}],"sources":[{"label":"圣路易斯联储：Three Ways to Think Like an Economist（沉没成本与机会成本）","url":"https://fraser.stlouisfed.org/files/docs/publications/frbsl_ov/frbstl_openvault_20200318.pdf"},{"label":"Opportunity cost：成本是放弃的最好替代方案","url":"https://www.paulmaxwell.dev/concepts/opportunity-cost"}],"title":"沉没成本与机会成本：一个看后视镜，一个看挡风玻璃","weekday":"星期四"}
+{
+ "body": [
+  {
+   "type": "p",
+   "text": "先做个小实验：你花 100 元买了电影票，看了半小时发现 it's terrible。继续坐着看完，还是起身走人？很多人会留下，理由是「票都买了」。But here's the thing：**那 100 元无论你走不走都回不来了**，它对接下来的决定不产生任何差别。唯一真正的问题是：剩下的一个半小时，坐在这里和去做别的事，which is worth more?"
+  },
+  {
+   "type": "h",
+   "text": "Two costs, opposite directions"
+  },
+  {
+   "type": "p",
+   "text": "**Sunk cost（沉没成本）**是已经花掉、无法收回的钱、时间或精力。**Opportunity cost（机会成本）**是你做这个选择时放弃的、最好的那个替代方案的价值。圣路易斯联储的说法很直白：sunk costs are already incurred and cannot be recovered; opportunity cost is the value of the next-best alternative。决策时只该看后者——因为前者在所有选项里都一样，it cannot distinguish which option is better。把沉没成本算进决策、为了「不浪费已投入的」而继续，就是 sunk cost fallacy。"
+  },
+  {
+   "type": "p",
+   "text": "它为什么这么难戒？Because quitting feels like admitting the investment was wasted，而继续则保留了翻盘的幻想。Arkes 与 Blumer 1985 年的经典实验里，学生宁愿去自己更不喜欢、但票价更贵的滑雪旅行——just because it cost more, and skipping it felt like a bigger loss。"
+  },
+  {
+   "type": "h",
+   "text": "Free is not the same as costless"
+  },
+  {
+   "type": "p",
+   "text": "反过来，opportunity cost 最容易被漏算的地方恰恰是「免费」：free lunch 的机会成本是你本可以用这段时间做的事；免费 VPS 的机会成本是等待、折腾和不确定性占用的注意力；自己收拾屋子的机会成本是那段时间本可以用来休息。**A price of zero does not mean a cost of zero**——只要资源（时间、注意力、额度）有限，用在这里就意味着不用在别处。"
+  },
+  {
+   "type": "p",
+   "text": "所以下次纠结「要不要继续」时，把问题换个问法：**If I were starting from scratch today, would I still choose this?** 如果答案是否定的，之前投入多少都不该改变结论——that part is already sunk。决策只看 windshield，不看 rear-view mirror。"
+  }
+ ],
+ "date": "2026-12-17",
+ "lead": "「都已经投入这么多了，放弃太可惜」——this sentence has a name in economics, and it's almost always wrong.",
+ "questions": [
+  {
+   "answer": "不应该。票价是沉没成本，走或留都回不来，在所有选项里相同，无法区分哪个更好；该比较的是剩余时间坐在这里与做别的事哪个更值（机会成本）。",
+   "q": "电影票已买且不能退，看到一半觉得无聊。决定去留时，票价应该算进去吗？为什么？"
+  },
+  {
+   "answer": "是你为它投入的时间、注意力和等待所放弃的最好替代用途。例如等免费 VPS 抢机占用的注意力，本可以用在其他事情上——价格为零不等于成本为零。",
+   "q": "「免费」服务的机会成本是什么？举一个例子。"
+  },
+  {
+   "answer": "「如果今天从零开始，我还会选它吗？」如果不会，之前的投入（沉没成本）不该改变结论。",
+   "q": "判断要不要继续一个已投入很多的项目，最关键的一句反问是什么？"
+  }
+ ],
+ "sources": [
+  {
+   "label": "圣路易斯联储：Three Ways to Think Like an Economist（沉没成本与机会成本）",
+   "url": "https://fraser.stlouisfed.org/files/docs/publications/frbsl_ov/frbstl_openvault_20200318.pdf"
+  },
+  {
+   "label": "Opportunity cost：成本是放弃的最好替代方案",
+   "url": "https://www.paulmaxwell.dev/concepts/opportunity-cost"
+  }
+ ],
+ "title": "沉没成本与机会成本：一个看后视镜，一个看挡风玻璃",
+ "weekday": "星期四"
+}
