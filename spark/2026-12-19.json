@@ -10,7 +10,7 @@
   },
   {
    "type": "p",
-   "text": "**Process S** 是 sleep pressure（睡眠压力，homeostatic 睡眠驱动）：醒着时不断累积，睡着时消散，曲线都是指数形的——刚醒时累积快，之后变慢；入睡后前半夜消散最快。它的主要生理标记是深睡时的 slow-wave activity，adenosine（腺苷）是已知的重要信号分子，caffeine 的作用正是暂时挡住 adenosine receptors——注意，it blocks the signal, it doesn't remove the pressure，所以咖啡因退了困意会加倍回来。"
+   "text": "**Process S** 是 sleep pressure（睡眠压力，homeostatic 睡眠驱动）：醒着时不断累积，睡着时消散，曲线都是指数形的——刚醒时累积快，之后变慢；入睡后前半夜消散最快。它的主要生理标记是深睡时的 slow-wave activity，adenosine（腺苷）是已知的重要信号分子，caffeine 的作用正是暂时挡住 adenosine receptors——注意，它只是 block 信号，并不 remove 压力本身，所以咖啡因退了困意会加倍回来。"
   },
   {
    "type": "p",
@@ -22,15 +22,15 @@
   },
   {
    "type": "p",
-   "text": "白天你越醒 S 越高，但 C 的清醒促进也同步升高，两者大致抵消，所以下午还能撑住。到了习惯入睡前 1–3 小时，C 的促进达到峰值（wake-maintenance zone，清醒维持区）——这就是熬夜到某个点反而精神的原因：**you're not less tired, C is just holding you up**。随后 C 迅速撤退，S 占上风，sleep gate（睡眠之门）打开，困意如潮水涌来。错过这个窗口硬熬，等于等下一班 tide。"
+   "text": "白天你越醒 S 越高，但 C 的清醒促进也同步升高，两者大致抵消，所以下午还能撑住。到了习惯入睡前 1–3 小时，C 的促进达到峰值（wake-maintenance zone，清醒维持区）——这就是熬夜到某个点反而精神的原因：**不是不困了，是 C 在 hard carry 你**。随后 C 迅速撤退，S 占上风，sleep gate（睡眠之门）打开，困意如潮水涌来。错过这个窗口硬熬，等于等下一班 tide。"
   },
   {
    "type": "p",
-   "text": "周末补觉越补越累也同理：睡到中午把 S 泄得太低，晚上 C 撤退时 S 还没累积够，入睡困难；同时起床时间推迟让 C 的 phase 后移，周一早起等于 mild jet lag。**A regular wake-up time matters more than catching up on hours**，因为它同时锚定了 C 的相位和 S 的累积起点。清晨拉开窗帘，让阳光——哪怕只是树影间的木漏れ日——照进眼睛，就是在给 Process C 对表。"
+   "text": "周末补觉越补越累也同理：睡到中午把 S 泄得太低，晚上 C 撤退时 S 还没累积够，入睡困难；同时起床时间推迟让 C 的 phase 后移，周一早起等于 mild jet lag。**规律的 wake-up time，比补觉时长更重要**，因为它同时锚定了 C 的相位和 S 的累积起点。清晨拉开窗帘，让阳光——哪怕只是树影间的木漏れ日——照进眼睛，就是在给 Process C 对表。"
   }
  ],
  "date": "2026-12-19",
- "lead": "手表给你睡眠打分，but behind the score there are only two variables。为什么熬夜到凌晨三点反而精神了？为什么周末补觉越补越累？一个 1982 年的模型能同时解释。",
+ "lead": "手表给你睡眠打分，但分数背后只有 two variables。为什么熬夜到凌晨三点反而精神了？为什么周末补觉越补越累？一个 1982 年的模型能同时解释。",
  "questions": [
   {
    "answer": "B。S 是睡眠压力，随清醒时长累积、随睡眠消散；C 是昼夜节律，只看生物钟的相位（几点），主要由光照校准。",
