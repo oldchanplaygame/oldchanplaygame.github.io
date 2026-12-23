@@ -2,7 +2,7 @@
  "body": [
   {
    "type": "p",
-   "text": "先做个实验：默记一串随机数字，能记住几位？1956 年 Miller 说「the magical number seven, plus or minus two」，后来 Cowan 的研究把数字修正到**约 4 个 chunks（组块）**。这就是 working memory 的容量：you can hold surprisingly little in mind at once。Sweller 在 1988 年把这件事发展成 **cognitive load theory（认知负荷理论）**：学习和做事都得经过这条窄门，门被无关负担堵住，真正重要的事就过不去。"
+   "text": "先做个实验：默记一串随机数字，能记住几位？1956 年 Miller 说「the magical number seven, plus or minus two」，后来 Cowan 的研究把数字修正到**约 4 个 chunks（组块）**。这就是 working memory 的容量：你能同时 hold in mind 的东西少得惊人。Sweller 在 1988 年把这件事发展成 **cognitive load theory（认知负荷理论）**：学习和做事都得经过这条窄门，门被无关负担堵住，真正重要的事就过不去。"
   },
   {
    "type": "h",
@@ -10,11 +10,11 @@
   },
   {
    "type": "p",
-   "text": "负荷分三类：**intrinsic load（内在负荷）**是事情本身的难度，砍不掉；**extraneous load（外在负荷）**是呈现方式造成的浪费——找东西、记位置、猜规则，全是这类；**germane load（相关负荷）**是构建理解的投入，该保护。设计的目标很明确：**minimize extraneous load to free up slots for what actually matters**。程序员说的 clean code、界面设计说的 fewer clicks，本质都是在砍外在负荷。"
+   "text": "负荷分三类：**intrinsic load（内在负荷）**是事情本身的难度，砍不掉；**extraneous load（外在负荷）**是呈现方式造成的浪费——找东西、记位置、猜规则，全是这类；**germane load（相关负荷）**是构建理解的投入，该保护。设计的目标很明确：**把 extraneous load 压到最低，给真正重要的事 free up slots**。程序员说的 clean code、界面设计说的 fewer clicks，本质都是在砍外在负荷。"
   },
   {
    "type": "p",
-   "text": "把这套账搬进家里：「东西用完放回原位」听起来是习惯问题，其实是 cognitive load 问题。每次放东西都要做一次 decision——放哪、要不要整理、刚才拿的是什么——这些决策全在消耗那 4 个槽位；人累的时候槽位被工作和情绪占满，决策就被跳过，东西落在手边。**A system that runs on willpower will fail exactly when you're most tired**，而那恰恰是最需要它的时候。"
+   "text": "把这套账搬进家里：「东西用完放回原位」听起来是习惯问题，其实是 cognitive load 问题。每次放东西都要做一次 decision——放哪、要不要整理、刚才拿的是什么——这些决策全在消耗那 4 个槽位；人累的时候槽位被工作和情绪占满，决策就被跳过，东西落在手边。**靠 willpower 维持的 system，会在你最累的时候准时崩溃**，而那恰恰是最需要它的时候。"
   },
   {
    "type": "h",
@@ -22,15 +22,15 @@
   },
   {
    "type": "p",
-   "text": "解法不是更自律，而是降低每次决策的成本：固定位置只设少数几个 default landing spots，让放回去变成不用想的动作；用透明收纳和标签把「remember where it goes」变成「see where it goes」；把高频物品放在使用地点一步之内。这叫 cognitive offloading（认知卸载）——和写 to-do list、给脚本加 watchdog 是同一招：**don't trust memory, trust the system**。专家和新手的差距也在这里：experts don't have more slots, they pack more into each chunk，一个槽位装下一整套动作。"
+   "text": "解法不是更自律，而是降低每次决策的成本：固定位置只设少数几个 default landing spots，让放回去变成不用想的动作；用透明收纳和标签把「remember where it goes」变成「see where it goes」；把高频物品放在使用地点一步之内。这叫 cognitive offloading（认知卸载）——和写 to-do list、给脚本加 watchdog 是同一招：**不信任 memory，信任 system**。专家和新手的差距也在这里：专家不是 slots 更多，而是每个 chunk 里 pack 得更多，一个槽位装下一整套动作。"
   },
   {
    "type": "p",
-   "text": "所以下次东西又乱了，先别归因于态度，问一句：is the extraneous load of this system just too high? 改系统一次，胜过提醒一百次。家不必收拾成样板间，带一点侘び寂び的随意完全没问题——前提是系统本身不吃你的槽位。"
+   "text": "所以下次东西又乱了，先别归因于态度，问一句：这个 system 的 extraneous load 是不是太高了？ 改系统一次，胜过提醒一百次。家不必收拾成样板间，带一点侘び寂び的随意完全没问题——前提是系统本身不吃你的槽位。"
   }
  ],
  "date": "2026-12-22",
- "lead": "Working memory 只有约 4 个槽位。把生活系统设计成不需要记性，beats demanding more self-discipline——from yourself or anyone else。",
+ "lead": "Working memory 只有约 4 个槽位。把生活系统设计成不需要记性，比要求自己（或别人）more self-discipline 有效得多。",
  "questions": [
   {
    "answer": "A，约 4 个组块。Miller 的 7±2 是早期估计，Cowan 等后续研究把注意力焦点容量修正到约 4 个组块。",
