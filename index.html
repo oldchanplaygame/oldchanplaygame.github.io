@@ -115,10 +115,10 @@ a.item:hover .t{color:var(--accent)}
 .daynav a:hover{border-color:var(--gold);transform:translateY(-2px)}
 .daynav .dir{font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:5px}
 .daynav .d{font-size:15px;font-weight:650}
-.daynav .next{text-align:right}
+.daynav .prev{text-align:right}
 .daynav .off{flex:1;border:1px dashed var(--border);border-radius:16px;padding:14px 18px;
   color:var(--muted);opacity:.55}
-.daynav .off.next{text-align:right}
+.daynav .off.prev{text-align:right}
 </style>
 </head>
 <body>
@@ -191,7 +191,7 @@ function dayNavHTML(dates,current,routeName){
   const cell=(d,dir,cls)=>d
     ?'<a class="'+cls+'" href="#/'+routeName+'/'+d+'"><div class="dir">'+dir+'</div><div class="d">'+esc(d)+' '+weekdayOf(d)+'</div></a>'
     :'<div class="off '+cls+'"><div class="dir">'+dir+'</div><div class="d">没有了</div></div>';
-  return '<nav class="daynav">'+cell(prev,'← 上一天','prev')+cell(next,'下一天 →','next')+'</nav>';
+  return '<nav class="daynav">'+cell(next,'下一天 →','next')+cell(prev,'← 上一天','prev')+'</nav>';
 }
 
 /* ---------- pages ---------- */
