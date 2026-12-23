@@ -26,7 +26,7 @@
   },
   {
    "type": "p",
-   "text": "周末补觉越补越累也同理：睡到中午把 S 泄得太低，晚上 C 撤退时 S 还没累积够，入睡困难；同时起床时间推迟让 C 的 phase 后移，周一早起等于 mild jet lag。**A regular wake-up time matters more than catching up on hours**，因为它同时锚定了 C 的相位和 S 的累积起点。"
+   "text": "周末补觉越补越累也同理：睡到中午把 S 泄得太低，晚上 C 撤退时 S 还没累积够，入睡困难；同时起床时间推迟让 C 的 phase 后移，周一早起等于 mild jet lag。**A regular wake-up time matters more than catching up on hours**，因为它同时锚定了 C 的相位和 S 的累积起点。清晨拉开窗帘，让阳光——哪怕只是树影间的木漏れ日——照进眼睛，就是在给 Process C 对表。"
   }
  ],
  "date": "2026-12-19",
@@ -56,5 +56,11 @@
   }
  ],
  "title": "睡眠的双过程模型：困意是两个时钟打架的结果",
- "weekday": "星期六"
+ "weekday": "星期六",
+ "glossary": [
+  {
+   "term": "木漏れ日",
+   "note": "日语（komorebi）：阳光穿过树叶缝隙洒下来的光影。日语里有许多这样无法直译的自然词汇。"
+  }
+ ]
 }
