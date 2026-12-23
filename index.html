@@ -119,6 +119,12 @@ a.item:hover .t{color:var(--accent)}
 .daynav .off{flex:1;border:1px dashed var(--border);border-radius:16px;padding:14px 18px;
   color:var(--muted);opacity:.55}
 .daynav .off.prev{text-align:right}
+/* ---------- glossary tap-to-explain ---------- */
+.gloss{border-bottom:1px dotted var(--gold);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#glossPop{position:fixed;z-index:60;max-width:min(320px,86vw);background:var(--card);color:var(--text);
+  border:1px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:10px 14px;
+  font-size:13.5px;line-height:1.65;display:none}
+#glossPop .gt{font-weight:700;color:var(--gold);margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -128,6 +134,28 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+/* wrap first occurrence of each glossary term in a tappable span */
+function glossify(html,glossary,used){
+  for(const g of glossary||[]){
+    if(!g.term||used.has(g.term))continue;
+    const t=esc(g.term),i=html.indexOf(t);
+    if(i<0)continue;
+    used.add(g.term);
+    html=html.slice(0,i)+'<span class="gloss" data-term="'+t+'" data-note="'+esc(g.note||'')+'">'+t+'</span>'+html.slice(i+t.length);
+  }
+  return html;
+}
+document.addEventListener('click',e=>{
+  let pop=document.getElementById('glossPop');
+  const el=e.target.closest?e.target.closest('.gloss'):null;
+  if(!el){if(pop)pop.style.display='none';return;}
+  if(!pop){pop=document.createElement('div');pop.id='glossPop';document.body.appendChild(pop);}
+  pop.innerHTML='<div class="gt">'+esc(el.dataset.term)+'</div>'+esc(el.dataset.note);
+  pop.style.display='block';
+  const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  pop.style.left=Math.max(8,Math.min(r.left,window.innerWidth-pw-8))+'px';
+  pop.style.top=(r.bottom+ph+12<window.innerHeight?r.bottom+8:r.top-ph-8)+'px';
+});
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const weekdayOf=ds=>['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][new Date(ds+'T12:00:00').getDay()];
 
@@ -264,10 +292,11 @@ async function renderSpark(date){
   const a=await loadDay('spark','spark/',current);
   let html='<article class="article"><div class="kicker">SPARK OF THE DAY</div>'
     +'<h2 class="serif">'+esc(a.title)+'</h2>';
-  if(a.lead)html+='<p class="lead">'+md(a.lead)+'</p>';
+  const glossUsed=new Set();
+  if(a.lead)html+='<p class="lead">'+glossify(md(a.lead),a.glossary,glossUsed)+'</p>';
   for(const b of a.body||[]){
-    if(b.type==='h')html+='<h3 class="serif">'+esc(b.text)+'</h3>';
-    else html+='<p class="body">'+md(b.text)+'</p>';
+    if(b.type==='h')html+='<h3 class="serif">'+glossify(esc(b.text),a.glossary,glossUsed)+'</h3>';
+    else html+='<p class="body">'+glossify(md(b.text),a.glossary,glossUsed)+'</p>';
   }
   if((a.sources||[]).length){
     html+='<div class="sources"><h4>参考来源</h4>'
