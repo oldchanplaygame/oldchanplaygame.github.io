@@ -3,67 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>yu 的热点榜</title>
+<title>果壳里的魚🐟</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#6b7280;--accent:#2563eb;--border:#e5e7eb}
-@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1e24;--text:#e8eaed;--muted:#9aa3ad;--accent:#6ea8fe;--border:#2a2f36}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:26px;margin:8px 0 2px}.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-select,input{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px}
-input{flex:1;min-width:140px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:6px 18px 12px;margin-bottom:16px}
-.sec{font-size:15px;font-weight:700;color:var(--accent);margin:16px 0 4px}
-a.item,.item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border);color:inherit;text-decoration:none;font-size:15px;line-height:1.5}
-.item:last-child{border-bottom:none}a.item:hover .t{color:var(--accent)}
-.n{color:var(--muted);min-width:20px;text-align:right}.t{font-weight:650}
+:root{
+  --bg:#f7f4ee;--bg2:#efe9dd;--card:#fffdf8;--text:#23201b;--muted:#7a7264;
+  --accent:#2f6f6a;--accent-soft:#e3efec;--gold:#b08d57;--border:#e3dccc;
+  --shadow:0 10px 30px rgba(60,50,30,.08);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#14161a;--bg2:#1a1d22;--card:#1e2126;--text:#ece7db;--muted:#a39a89;
+  --accent:#7fc4bb;--accent-soft:#22322f;--gold:#c9a86a;--border:#2e3238;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(900px 480px at 50% -120px,var(--bg2),transparent),var(--bg);min-height:100vh}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 56px}
+a{color:inherit}
+/* ---------- home ---------- */
+.hero{text-align:center;padding:52px 0 34px}
+.hero .rule{width:44px;height:1px;background:var(--gold);margin:0 auto 22px}
+.hero h1{font-size:clamp(38px,8vw,56px);font-weight:600;letter-spacing:.14em;margin:0 0 14px;text-indent:.14em}
+.hero p{color:var(--muted);font-size:14px;letter-spacing:.28em;margin:0;text-indent:.28em}
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+@media(max-width:560px){.modules{grid-template-columns:1fr}}
+.module{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:26px 24px 22px;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
+.module:hover{transform:translateY(-3px);border-color:var(--gold)}
+.module .kicker{font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:10px}
+.module h2{font-size:26px;margin:0 0 8px;font-weight:600;letter-spacing:.08em}
+.module p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 16px;min-height:46px}
+.module .meta{font-size:12.5px;color:var(--accent);display:flex;justify-content:space-between;align-items:center}
+.module .arrow{font-size:16px}
+.home-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;letter-spacing:.12em}
+/* ---------- inner pages ---------- */
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.back{text-decoration:none;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.back:hover{color:var(--accent)}
+.topbar h1{font-size:24px;margin:0;font-weight:600;letter-spacing:.1em}
+.sub{color:var(--muted);font-size:13px;margin:4px 0 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;position:relative}
+input[type=search]{flex:1;min-width:150px;background:var(--card);color:var(--text);
+  border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:14px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:8px 20px 14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.sec{font-size:15px;font-weight:700;color:var(--accent);margin:16px 0 4px;letter-spacing:.04em}
+a.item,.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);
+  text-decoration:none;font-size:15px;line-height:1.55}
+.item:last-child{border-bottom:none}
+a.item:hover .t{color:var(--accent)}
+.n{color:var(--muted);min-width:20px;text-align:right}
+.t{font-weight:650}
 .src{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
-.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:10px;line-height:1.8}
+/* ---------- date picker ---------- */
+.datebtn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.datebtn:hover{border-color:var(--accent)}
+.datebtn .cal-ico{color:var(--accent)}
+.cal{position:absolute;top:calc(100% + 8px);left:0;z-index:50;width:min(330px,calc(100vw - 36px));
+  background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.cal-head{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.cal-head select{background:var(--bg);color:var(--text);border:1px solid var(--border);
+  border-radius:9px;padding:6px 8px;font-size:14px}
+.cal-nav{margin-left:auto;display:flex;gap:6px}
+.cal-nav button{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);cursor:pointer;font-size:15px}
+.cal-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-dow{font-size:11.5px;color:var(--muted);padding:4px 0 7px}
+.cal-day{border:none;background:transparent;color:var(--text);font-size:13.5px;
+  padding:8px 0;border-radius:10px;cursor:pointer;position:relative}
+.cal-day.avail:hover{background:var(--accent-soft)}
+.cal-day.sel{background:var(--accent);color:#fff;font-weight:700}
+.cal-day.today::after{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
+  width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.cal-day.sel.today::after{background:#fff}
+.cal-day.off{color:var(--muted);opacity:.38;cursor:not-allowed}
+.cal-day.blank{visibility:hidden}
+.cal-note{font-size:11.5px;color:var(--muted);margin-top:11px;text-align:center}
+/* ---------- article ---------- */
+.article{background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:30px clamp(20px,5vw,42px) 26px;box-shadow:var(--shadow)}
+.article .kicker{font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.article h2{font-size:clamp(23px,5vw,30px);line-height:1.45;margin:0 0 10px;font-weight:600}
+.article .lead{color:var(--muted);font-size:14.5px;line-height:1.8;margin:0 0 8px;
+  border-left:3px solid var(--gold);padding-left:14px}
+.article p.body{font-size:16px;line-height:1.95;margin:18px 0;text-align:justify}
+.article h3{font-size:18px;margin:28px 0 4px;letter-spacing:.05em}
+.sources{margin-top:30px;border-top:1px solid var(--border);padding-top:16px}
+.sources h4{margin:0 0 10px;font-size:13px;letter-spacing:.22em;color:var(--muted);font-weight:600}
+.sources a{display:block;color:var(--accent);text-decoration:none;font-size:14px;padding:4px 0;line-height:1.6}
+.sources a:hover{text-decoration:underline}
+.quiz{margin-top:26px;background:var(--accent-soft);border-radius:16px;padding:20px 22px}
+.quiz h4{margin:0 0 6px;font-size:15px;letter-spacing:.06em}
+.quiz ol{margin:8px 0 0;padding-left:22px}
+.quiz li{font-size:15px;line-height:1.8;margin:10px 0}
+.quiz .ans{display:none;margin-top:6px;padding:10px 14px;background:var(--card);
+  border-radius:10px;border:1px solid var(--border);font-size:14.5px;line-height:1.75}
+.quiz.show-ans .ans{display:block}
+.ans-btn{margin-top:16px;background:var(--accent);color:#fff;border:none;border-radius:12px;
+  padding:11px 20px;font-size:14px;cursor:pointer;letter-spacing:.06em}
+.ans-btn:hover{opacity:.9}
+.empty{text-align:center;color:var(--muted);padding:44px 0;font-size:14.5px;line-height:2}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>📰 yu 的热点榜</h1>
-<div class="sub" id="sub">加载中…</div>
-<div class="bar">
-<select id="dateSel" aria-label="选择日期"></select>
-<input id="q" type="search" placeholder="搜索往期条目…">
-</div>
-<div id="main"></div>
-<div class="foot">每条经多方来源核对，点击跳转最权威来源 · 板块与条数按当日重要性动态调整</div>
-</div>
+<div class="wrap" id="app"><div class="empty">加载中…</div></div>
 <script>
-const $=id=>document.getElementById(id);
-let dates=[],cache={};
-async function loadDay(d){
-  if(!cache[d]) cache[d]=await (await fetch('data/'+d+'.json')).json();
-  return cache[d];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const weekdayOf=ds=>['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][new Date(ds+'T12:00:00').getDay()];
+
+const store={hot:{dates:[],cache:{}},spark:{dates:[],cache:{}}};
+async function loadManifest(kind,path){
+  try{const m=await (await fetch(path+'manifest.json')).json();
+    store[kind].dates=(m.dates||[]).slice().sort().reverse();}catch(e){store[kind].dates=[];}
 }
-function render(day,kw){
-  $('sub').textContent=day.date+' · '+day.weekday+(kw?' · 搜索结果':' · 点击条目看原文');
-  let html='';
-  for(const s of day.sections){
-    const items=s.items.filter(i=>!kw||(i.title+i.summary).toLowerCase().includes(kw));
-    if(!items.length)continue;
-    html+='<div class="card"><div class="sec">'+s.title+'</div>';
-    items.forEach((i,idx)=>{
-      const inner='<span class="n">'+(idx+1)+'</span><span><span class="t">'+i.title+'</span> — '+i.summary+'</span><span class="src">'+i.source+'</span>';
-      html+=i.url?'<a class="item" href="'+i.url+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="item">'+inner+'</div>';
-    });
-    html+='</div>';
+async function loadDay(kind,path,d){
+  if(!store[kind].cache[d]) store[kind].cache[d]=await (await fetch(path+d+'.json')).json();
+  return store[kind].cache[d];
+}
+
+/* ---------- calendar date picker ---------- */
+function datePickerHTML(id,current){
+  return '<button class="datebtn" id="'+id+'Btn" aria-haspopup="true">'
+    +'<span class="cal-ico">📅</span><span>'+esc(current)+' '+weekdayOf(current)+'</span><span>▾</span></button>'
+    +'<div class="cal" id="'+id+'Cal" hidden></div>';
+}
+function bindDatePicker(id,dates,current,onPick){
+  const btn=$('#'+id+'Btn'),cal=$('#'+id+'Cal');
+  const avail=new Set(dates);
+  let view=current.slice(0,7); // YYYY-MM
+  const years=[...new Set(dates.map(d=>d.slice(0,4)))].sort();
+  function renderCal(){
+    const [y,m]=view.split('-').map(Number);
+    const first=new Date(y,m-1,1);
+    const lead=(first.getDay()+6)%7; // Monday first
+    const days=new Date(y,m,0).getDate();
+    let cells=['一','二','三','四','五','六','日'].map(d=>'<div class="cal-dow">'+d+'</div>').join('');
+    for(let i=0;i<lead;i++)cells+='<button class="cal-day blank" tabindex="-1"></button>';
+    for(let d=1;d<=days;d++){
+      const ds=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+      const ok=avail.has(ds);
+      const cls='cal-day'+(ok?' avail':' off')+(ds===current?' sel':'')+(ds===todayStr()?' today':'');
+      cells+='<button class="'+cls+'" data-d="'+ds+'" '+(ok?'':'disabled title="这一天没有记录"')+'>'+d+'</button>';
+    }
+    cal.innerHTML='<div class="cal-head">'
+      +'<select id="'+id+'Year" aria-label="年">'+years.map(yy=>'<option '+(+yy===y?'selected':'')+'>'+yy+'</option>').join('')+'</select><span>年</span>'
+      +'<select id="'+id+'Month" aria-label="月">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===m?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select><span>月</span>'
+      +'<span class="cal-nav"><button id="'+id+'Prev" aria-label="上个月">‹</button><button id="'+id+'Next" aria-label="下个月">›</button></span></div>'
+      +'<div class="cal-grid">'+cells+'</div>'
+      +'<div class="cal-note">灰色日期没有记录</div>';
+    const setView=(yy,mm)=>{view=yy+'-'+String(mm).padStart(2,'0');renderCal();};
+    $('#'+id+'Year').onchange=e=>setView(e.target.value,m);
+    $('#'+id+'Month').onchange=e=>setView(y,e.target.value);
+    $('#'+id+'Prev').onclick=()=>{const t=new Date(y,m-2,1);setView(t.getFullYear(),t.getMonth()+1);};
+    $('#'+id+'Next').onclick=()=>{const t=new Date(y,m,1);setView(t.getFullYear(),t.getMonth()+1);};
+    cal.querySelectorAll('.cal-day.avail').forEach(b=>b.onclick=()=>{cal.hidden=true;onPick(b.dataset.d);});
   }
-  $('main').innerHTML=html||'<div class="card"><p>没有匹配的条目。</p></div>';
+  btn.onclick=e=>{e.stopPropagation();cal.hidden=!cal.hidden;if(!cal.hidden){view=current.slice(0,7);renderCal();}};
+  cal.onclick=e=>e.stopPropagation();
+  document.addEventListener('click',()=>{cal.hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')cal.hidden=true;});
 }
-async function show(){render(await loadDay($('dateSel').value),$ ('q').value.trim().toLowerCase());}
+
+/* ---------- pages ---------- */
+function renderHome(){
+  const hot=store.hot.dates[0],spark=store.spark.dates[0];
+  $('#app').innerHTML=
+    '<div class="hero"><div class="rule"></div>'
+    +'<h1 class="serif">果壳里的魚🐟</h1>'
+    +'<p>方寸之间 · 自有天地</p></div>'
+    +'<div class="modules">'
+    +'<a class="module" href="#/hotlist"><div class="kicker">DAILY BRIEFING</div>'
+    +'<h2 class="serif">每日热榜</h2><p>头条、AI / 科技与开源 GitHub，每条多方核对，点击直达最权威来源。</p>'
+    +'<div class="meta"><span>'+(hot?'最新 · '+esc(hot):'暂无记录')+'</span><span class="arrow">→</span></div></a>'
+    +'<a class="module" href="#/spark"><div class="kicker">SPARK OF THE DAY</div>'
+    +'<h2 class="serif">灵光一现</h2><p>每天一篇，沿着最近发展区往外推一步：案例、反问与跨学科联想，附可核实的来源。</p>'
+    +'<div class="meta"><span>'+(spark?'最新 · '+esc(spark):'暂无记录')+'</span><span class="arrow">→</span></div></a>'
+    +'</div>'
+    +'<div class="home-foot">栏目还会慢慢长出来 · 历史记录都在各自的页面里</div>';
+  document.title='果壳里的魚🐟';
+}
+
+async function renderHotlist(date){
+  const dates=store.hot.dates;
+  if(!dates.length){$('#app').innerHTML='<div class="empty">热榜暂时没有记录。</div>';return;}
+  const current=dates.includes(date)?date:dates[0];
+  $('#app').innerHTML=
+    '<div class="topbar"><a class="back" href="#/">← 首页</a><h1 class="serif">每日热榜</h1></div>'
+    +'<div class="sub" id="sub">加载中…</div>'
+    +'<div class="bar">'+datePickerHTML('hot',current)
+    +'<input id="q" type="search" placeholder="搜索这一天的条目…"></div>'
+    +'<div id="main"></div>'
+    +'<div class="foot">每条经多方来源核对，点击跳转最权威来源 · 板块与条数按当日重要性动态调整</div>';
+  document.title='每日热榜 · 果壳里的魚🐟';
+  bindDatePicker('hot',dates,current,d=>{location.hash='#/hotlist/'+d;});
+  const day=await loadDay('hot','data/',current);
+  const draw=()=>{
+    const kw=$('#q').value.trim().toLowerCase();
+    $('#sub').textContent=day.date+' · '+(day.weekday||weekdayOf(day.date))+(kw?' · 搜索结果':' · 点击条目看原文');
+    let html='';
+    for(const s of day.sections||[]){
+      const items=(s.items||[]).filter(i=>!kw||(i.title+i.summary).toLowerCase().includes(kw));
+      if(!items.length)continue;
+      html+='<div class="card"><div class="sec">'+esc(s.title)+'</div>';
+      items.forEach((i,idx)=>{
+        const inner='<span class="n">'+(idx+1)+'</span><span><span class="t">'+esc(i.title)+'</span> — '+esc(i.summary)+'</span><span class="src">'+esc(i.source)+'</span>';
+        const u=safeUrl(i.url);
+        html+=u?'<a class="item" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="item">'+inner+'</div>';
+      });
+      html+='</div>';
+    }
+    $('#main').innerHTML=html||'<div class="card"><p>没有匹配的条目。</p></div>';
+  };
+  $('#q').oninput=draw;draw();
+}
+
+async function renderSpark(date){
+  const dates=store.spark.dates;
+  if(!dates.length){$('#app').innerHTML='<div class="empty">灵光一现暂时没有记录。</div>';return;}
+  const current=dates.includes(date)?date:dates[0];
+  $('#app').innerHTML=
+    '<div class="topbar"><a class="back" href="#/">← 首页</a><h1 class="serif">灵光一现</h1></div>'
+    +'<div class="sub">'+esc(current)+' · '+weekdayOf(current)+' · 沿最近发展区，往外推一步</div>'
+    +'<div class="bar">'+datePickerHTML('spark',current)+'</div>'
+    +'<div id="main"><div class="empty">加载中…</div></div>'
+    +'<div class="foot">关键观点附可核实来源 · 先自己想，再看参考答案</div>';
+  document.title='灵光一现 · 果壳里的魚🐟';
+  bindDatePicker('spark',dates,current,d=>{location.hash='#/spark/'+d;});
+  const a=await loadDay('spark','spark/',current);
+  let html='<article class="article"><div class="kicker">SPARK OF THE DAY</div>'
+    +'<h2 class="serif">'+esc(a.title)+'</h2>';
+  if(a.lead)html+='<p class="lead">'+md(a.lead)+'</p>';
+  for(const b of a.body||[]){
+    if(b.type==='h')html+='<h3 class="serif">'+esc(b.text)+'</h3>';
+    else html+='<p class="body">'+md(b.text)+'</p>';
+  }
+  if((a.sources||[]).length){
+    html+='<div class="sources"><h4>参考来源</h4>'
+      +a.sources.filter(s=>safeUrl(s.url)).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">↗ '+esc(s.label)+'</a>').join('')
+      +'</div>';
+  }
+  if((a.questions||[]).length){
+    html+='<div class="quiz" id="quiz"><h4>检验三题</h4><ol>'
+      +a.questions.map(q=>'<li>'+md(q.q)+'<div class="ans"><strong>参考答案：</strong>'+md(q.answer)+'</div></li>').join('')
+      +'</ol><button class="ans-btn" id="ansBtn">查看参考答案</button></div>';
+  }
+  html+='</article>';
+  $('#main').innerHTML=html;
+  const btn=$('#ansBtn');
+  if(btn)btn.onclick=()=>{
+    const quiz=$('#quiz'),show=!quiz.classList.contains('show-ans');
+    quiz.classList.toggle('show-ans',show);
+    btn.textContent=show?'隐藏参考答案':'查看参考答案';
+  };
+}
+
+/* ---------- router ---------- */
+async function route(){
+  const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  window.scrollTo(0,0);
+  if(parts[0]==='hotlist')await renderHotlist(parts[1]);
+  else if(parts[0]==='spark')await renderSpark(parts[1]);
+  else renderHome();
+}
 (async()=>{
-  const m=await (await fetch('data/manifest.json')).json();
-  dates=m.dates.slice().sort().reverse();
-  $('dateSel').innerHTML=dates.map(d=>'<option value="'+d+'">'+d+'</option>').join('');
-  const want=new URLSearchParams(location.search).get('date');
-  if(want&&dates.includes(want))$('dateSel').value=want;
-  $('dateSel').onchange=show;$('q').oninput=show;
-  show();
+  await Promise.all([loadManifest('hot','data/'),loadManifest('spark','spark/')]);
+  const legacy=new URLSearchParams(location.search).get('date');
+  if(legacy&&!location.hash)history.replaceState(null,'','#/hotlist/'+legacy);
+  window.addEventListener('hashchange',route);
+  route();
 })();
 </script>
 </body>
