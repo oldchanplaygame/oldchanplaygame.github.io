@@ -26,7 +26,7 @@
   },
   {
    "type": "p",
-   "text": "所以下次东西又乱了，先别归因于态度，问一句：is the extraneous load of this system just too high? 改系统一次，胜过提醒一百次。"
+   "text": "所以下次东西又乱了，先别归因于态度，问一句：is the extraneous load of this system just too high? 改系统一次，胜过提醒一百次。家不必收拾成样板间，带一点侘び寂び的随意完全没问题——前提是系统本身不吃你的槽位。"
   }
  ],
  "date": "2026-12-22",
@@ -56,5 +56,11 @@
   }
  ],
  "title": "认知负荷：为什么「东西放回原位」靠意志力注定失败",
- "weekday": "星期二"
+ "weekday": "星期二",
+ "glossary": [
+  {
+   "term": "侘び寂び",
+   "note": "日语（wabi-sabi）：欣赏不完美、无常与质朴之美的审美观，源于禅宗。"
+  }
+ ]
 }
