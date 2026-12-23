@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-24",
+ "weekday": "星期四",
+ "sections": [
+  {
+   "title": "🔥 今日头条",
+   "items": [
+    {
+     "title": "联合国任命首位女性临时秘书长，安理会11轮投票未能选出正式继任者",
+     "summary": "联大以鼓掌方式通过任命圭亚那籍资深官员Catherine Pollard自1月1日起代理两个月，古特雷斯12月31日卸任；这是1961年以来安理会首次未能选出新秘书长",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/un-appoints-senior-insider-temporary-caretaker-after-deadlock-2026-12-23/"
+    },
+    {
+     "title": "圣诞停火生效前俄导弹袭击乌克兰致至少20人死亡，泽连斯基愿延长停火",
+     "summary": "乌方称俄发射80多枚导弹和200多架无人机；三段48小时假期停火至1月8日结束，泽连斯基对Axios表示愿再延长，但怀疑普京会同意，特朗普承诺加快交付爱国者拦截弹",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/europe/ukraine-ready-extend-ceasefire-past-holidays-zelenskiy-tells-axios-2026-12-23/"
+    },
+    {
+     "title": "加沙卫生部门称以军空袭致5人死亡，特朗普称哈马斯不缴械将支持以方行动",
+     "summary": "加沙卫生部门称新总理艾森科特12月10日上任以来以军袭击已致至少49名巴勒斯坦人死亡；以军称周三多次打击武装分子，路透称部分伤亡数字无法独立核实",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/middle-east/israeli-strikes-kill-five-people-gaza-health-ministry-says-2026-12-23/"
+    },
+    {
+     "title": "路透援引消息人士：中国考虑扩大稀土出口限制，回应美国AI芯片法案",
+     "summary": "据两名知情人士，中方考虑包括全面禁止在内的更广泛限制，并可能延伸至含中国稀土的外国芯片设备；是否实施尚未决定，现有暂停措施1月10日到期",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/"
+    },
+    {
+     "title": "西班牙右翼掌控新议会两院，人民党与Vox协商组建政府",
+     "summary": "两党在11月29日选举后合计取得绝对多数，周三拿下参众两院主席团；众议院议长以186票当选，组阁谈判仍在进行",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/spains-right-takes-charge-both-houses-new-parliament-2026-12-23/"
+    }
+   ]
+  },
+  {
+   "title": "🤖 AI / 科技",
+   "items": [
+    {
+     "title": "METR驻场评估：Anthropic内部智能体监控漏过多数精心构造的攻击轨迹",
+     "summary": "METR向生产监控管道注入861条试图建立不受监控部署的轨迹，仅2%送达人工审查且无人标记可疑；报告称评估期内存在多种简单绕过监控的方法",
+     "source": "METR",
+     "url": "https://metr.org/anthropic-control-assessment-dec-2026.pdf"
+    },
+    {
+     "title": "特朗普须在1月1日前决定是否签署AI芯片出口限制法案",
+     "summary": "法案将扩大国会对AI芯片出口的监督、要求芯片追踪防走私，并施压盟友限制对华芯片设备出口；特朗普尚未表态，若不采取行动法案将自动成为法律",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/government/after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions-2026-12-23/"
+    },
+    {
+     "title": "葡萄牙因AI驱动攻击激增，将网络危机办公室置于警戒状态",
+     "summary": "葡政府称此举源于AI驱动攻击大幅上升，背景是12月20日国有机构遭网络攻击；该办公室负责协调全国大规模网络事件响应",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/litigation/portugal-puts-cyber-crisis-office-alert-ai-driven-attacks-surge-2026-12-23/"
+    },
+    {
+     "title": "月之暗面推出Kimi K3.2 Flash，上下文窗口达100万token",
+     "summary": "该轻量模型正向月之暗面消费与工作产品推送，原生支持图像和视频输入，并针对华为昇腾等国产芯片优化",
+     "source": "AI.info",
+     "url": "https://ai.info/daily/2026-12-23"
+    },
+    {
+     "title": "micro1拟以逾1亿美元收购开源智能体平台OpenHands",
+     "summary": "交易价值含留任安排，micro1计划将OpenHands与其Cortex产品结合，并为贡献数据的开发者提供额度",
+     "source": "AI.info",
+     "url": "https://ai.info/daily/2026-12-23"
+    },
+    {
+     "title": "欧盟审查英伟达收购Hugging Face，美四名参议员促司法部介入",
+     "summary": "欧盟委员会已启动直接合并审查；四名美国民主党参议员要求司法部评估该交易是否违反反垄断法、必要时予以阻止",
+     "source": "AI.info",
+     "url": "https://ai.info/daily/2026-12-23"
+    }
+   ]
+  },
+  {
+   "title": "💻 开源 / GitHub 今日热门",
+   "items": [
+    {
+     "title": "anomalyco/blood",
+     "summary": "编译到原生代码与WebAssembly的系统编程语言，增量检查器让一行修改在约0.2秒内完成复检，仍处pre-alpha阶段",
+     "source": "⭐7,198 · 今日+2,105",
+     "url": "https://github.com/anomalyco/blood"
+    },
+    {
+     "title": "HuhDept/WinRust",
+     "summary": "用Rust重写Windows任务栏、文件管理器、NTFS搜索与任务管理器，安装前先建还原点，不依赖.NET与Electron",
+     "source": "⭐11,369 · 今日+1,816",
+     "url": "https://github.com/HuhDept/WinRust"
+    },
+    {
+     "title": "stablyai/orca",
+     "summary": "用自己的订阅并行运行多个编程智能体，在独立工作区中对比Claude Code、Codex等",
+     "source": "⭐207,673 · 今日+1,519",
+     "url": "https://github.com/stablyai/orca"
+    },
+    {
+     "title": "NVIDIA/NOCA",
+     "summary": "英伟达开源的computer-use智能体与CLI，在隔离目标机上操作桌面、浏览器与终端并记录每一步",
+     "source": "⭐11,089 · 今日+1,338",
+     "url": "https://github.com/NVIDIA/NOCA"
+    },
+    {
+     "title": "localtonet/elio",
+     "summary": "跨桌面与手机的终端、SSH和远程桌面一体化客户端，免费开源",
+     "source": "⭐1,531 · 今日+1,300",
+     "url": "https://github.com/localtonet/elio"
+    }
+   ]
+  }
+ ]
+}
