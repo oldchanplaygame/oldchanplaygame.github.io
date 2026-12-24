@@ -426,7 +426,12 @@ function eatMenu(pool,cfg,reroll){
 }
 function renderEat(){
   document.title='今晚吃啥 · 果壳里的魚🐟';
-  let cfg=eatLoad('eat_cfg',{total:2,meat:1});
+  let shared=null;
+  try{
+    const q=location.hash.split('?')[1];
+    if(q)shared=JSON.parse(decodeURIComponent(new URLSearchParams(q).get('d')||'null'));
+  }catch(e){shared=null;}
+  let cfg=shared&&shared.cfg?shared.cfg:eatLoad('eat_cfg',{total:2,meat:1});
   let rr={date:eatToday(),count:0,synced:false};
   const rrKey='eat-'+eatToday().replace(/-/g,'');
   const rrBase='https://abacus.jasoncameron.dev/';
@@ -436,7 +441,16 @@ function renderEat(){
   }).catch(()=>{});
   let addType='meat';
   const draw=()=>{
-    const pool=eatPool();
+    let pool=eatPool();
+    if(shared){
+      pool={meat:{},veg:{}};
+      const removed=new Set(shared.removed||[]);
+      for(const t of['meat','veg']){
+        for(const n in EAT_PRESET[t])if(!removed.has(n))pool[t][n]=EAT_PRESET[t][n];
+        for(const n of (shared.custom||{})[t]||[])if(!removed.has(n)&&!pool[t][n])pool[t][n]=EAT_GENERIC[t].map(m=>m+n);
+      }
+      if(typeof shared.rr==='number')rr.count=shared.rr;
+    }
     cfg.meat=Math.max(0,Math.min(cfg.meat,cfg.total));
     const menu=eatMenu(pool,cfg,rr.count);
     const chips=t=>Object.keys(pool[t]).map(n=>{
@@ -453,8 +467,11 @@ function renderEat(){
         +'<span class="tag '+d.type+'">'+(d.type==='meat'?'荤':'素')+'</span>'
         +'<div class="ing">主料 · '+esc(d.ing)+'</div></div>').join('')
         :'<div class="empty">原料池是空的，先在下面加几个原料</div>')
+      +(shared?'<div class="add-msg ok" style="margin-top:14px">这是别人分享给你的菜单，和对方看到的一模一样</div>':'')
       +'<div class="eat-btns"><button class="eat-btn" id="eatGo">今晚吃啥</button>'
-      +'<button class="eat-btn ghost" id="eatNo">不想吃，换一份</button></div></div>'
+      +'<button class="eat-btn ghost" id="eatNo">不想吃，换一份</button>'
+      +'<button class="eat-btn ghost" id="eatShare">分享这份菜单</button></div>'
+      +'<div class="add-msg" id="shareMsg"></div></div>'
       +'<div class="panel"><h3>几个菜 · 荤素搭配</h3><div class="cfg-row">'
       +'<label>一共 <select id="cfgTotal">'+opts(cfg.total,6).slice(opts(0,0).length)+'</select> 个菜</label>'
       +'<label>其中荤菜 <select id="cfgMeat">'+opts(cfg.meat,cfg.total)+'</select> 个</label>'
@@ -468,7 +485,7 @@ function renderEat(){
       +'<button class="add-btn" id="addBtn">添加</button></div>'
       +'<div class="add-msg" id="addMsg"></div>'
       +'<button class="mini-link" id="eatReset">恢复预置原料池</button>'
-      +'<div class="foot" style="text-align:left;margin-top:12px">换菜次数所有人同步：谁点「不想吃」，大家看到的菜单一起换。自定义原料暂时保存在这台设备上，换设备看到的是预置池。</div>'
+      +'<div class="foot" style="text-align:left;margin-top:12px">换菜次数所有人同步。自定义原料保存在这台设备上；加了新原料后菜单会和别人不一样，点「分享这份菜单」把链接发给对方，对方打开看到的就是同一份。</div>'
       +'</div>';
     const reroll=()=>{
       rr.count++;draw();
@@ -477,6 +494,13 @@ function renderEat(){
       }).catch(()=>{});
     };
     $('#eatGo').onclick=reroll;$('#eatNo').onclick=reroll;
+    $('#eatShare').onclick=async()=>{
+      const state={custom:eatLoad('eat_custom',{meat:[],veg:[]}),removed:eatLoad('eat_removed',[]),cfg:cfg,rr:rr.count};
+      const url=location.origin+location.pathname+'#/eat?d='+encodeURIComponent(JSON.stringify(state));
+      const msg=$('#shareMsg');
+      try{await navigator.clipboard.writeText(url);msg.textContent='链接已复制，发给对方打开就是这份菜单';msg.className='add-msg ok';}
+      catch(e){msg.textContent=url;msg.className='add-msg';}
+    };
     $('#cfgTotal').onchange=e=>{cfg.total=+e.target.value;if(cfg.meat>cfg.total)cfg.meat=cfg.total;eatSave('eat_cfg',cfg);draw();};
     $('#cfgMeat').onchange=e=>{cfg.meat=+e.target.value;eatSave('eat_cfg',cfg);draw();};
     $('#segMeat').onclick=()=>{addType='meat';draw();};
@@ -519,6 +543,7 @@ function renderEat(){
 /* ---------- router ---------- */
 async function route(){
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(parts[0])parts[0]=parts[0].split('?')[0];
   window.scrollTo(0,0);
   if(parts[0]==='hotlist')await renderHotlist(parts[1]);
   else if(parts[0]==='spark')await renderSpark(parts[1]);
