@@ -2,11 +2,11 @@
  "body": [
   {
    "type": "p",
-   "text": "Alexander Borbély 在 1982 年提出的 **two-process model（双过程模型）**至今仍是 sleep science 的核心框架：睡眠由 **Process S** 和 **Process C** 的相互作用决定。Two processes, one tug of war."
+   "text": "Alexander Borbély 在 1982 年提出的 **two-process model（双过程模型）**至今仍是 sleep science 的核心框架：睡眠由 **Process S** 和 **Process C** 的相互作用决定。两个 process，一场 tug of war."
   },
   {
    "type": "h",
-   "text": "S is an hourglass, C is a tide"
+   "text": "S 是沙漏，C 是潮汐"
   },
   {
    "type": "p",
@@ -14,11 +14,11 @@
   },
   {
    "type": "p",
-   "text": "**Process C** 是 circadian（昼夜节律）驱动：由大脑的 biological clock 按约 24 小时周期运行，它在白天主动 **promotes wakefulness**，夜里撤掉这份促进。C 不管你睡没睡，只管现在几点，mainly calibrated by light。"
+   "text": "**Process C** 是 circadian（昼夜节律）驱动：由大脑的 biological clock 按约 24 小时周期运行，它在白天主动 **promotes wakefulness**，夜里撤掉这份促进。C 不管你睡没睡，只管现在几点，主要靠 light 校准。"
   },
   {
    "type": "h",
-   "text": "Two counterintuitive phenomena, one explanation"
+   "text": "两个反直觉现象，一个 explanation"
   },
   {
    "type": "p",
