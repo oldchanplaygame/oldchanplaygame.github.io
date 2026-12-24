@@ -433,11 +433,19 @@ function renderEat(){
   }catch(e){shared=null;}
   let cfg=shared&&shared.cfg?shared.cfg:eatLoad('eat_cfg',{total:2,meat:1});
   let rr={date:eatToday(),count:0,synced:false};
-  const rrKey='eat-'+eatToday().replace(/-/g,'');
-  const rrBase='https://abacus.jasoncameron.dev/';
-  const rrNs='guokeli-yu-eat/';
-  fetch(rrBase+'get/'+rrNs+rrKey).then(r=>r.ok?r.json():{value:0}).then(d=>{
-    rr.count=d.value||0;rr.synced=true;draw();
+  const EAT_API='https://guokeli-eat.oldchanplaygame.workers.dev';
+  const pushCloud=()=>{
+    fetch(EAT_API+'/state',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({custom:eatLoad('eat_custom',{meat:[],veg:[]}),removed:eatLoad('eat_removed',[]),cfg:cfg})})
+      .then(r=>r.ok?r.json():null).then(d=>{if(d){rr.synced=true;draw();}}).catch(()=>{});
+  };
+  fetch(EAT_API+'/state').then(r=>r.ok?r.json():null).then(d=>{
+    if(!d)return;
+    eatSave('eat_custom',d.custom||{meat:[],veg:[]});
+    eatSave('eat_removed',d.removed||[]);
+    if(d.cfg){cfg=d.cfg;eatSave('eat_cfg',cfg);}
+    rr.count=(d.reroll&&d.reroll.date===eatToday())?d.reroll.count:0;
+    rr.synced=true;draw();
   }).catch(()=>{});
   let addType='meat';
   const draw=()=>{
@@ -461,7 +469,7 @@ function renderEat(){
     const opts=(cur,max)=>Array.from({length:max+1},(_,i)=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+i+'</option>').join('');
     $('#app').innerHTML=
       '<div class="topbar"><a class="back" href="#/">← 首页</a><h1 class="serif">今晚吃啥 🍳</h1></div>'
-      +'<div class="sub">菜单按日期生成：今天谁打开看到的都一样，点「不想吃」才换一份</div>'
+      +'<div class="sub">菜单按日期生成并云端同步：今天谁打开看到的都一样，点「不想吃」大家一起换</div>'
       +'<div class="menu-card"><div class="menu-date">'+eatToday()+' · '+weekdayOf(eatToday())+' · 今日菜单'+(rr.count?'（今天已换 '+rr.count+' 次'+(rr.synced?' · 所有人同步':'')+'）':'')+'</div>'
       +(menu.length?menu.map(d=>'<div class="dish"><span class="name serif">'+esc(d.dish)+'</span>'
         +'<span class="tag '+d.type+'">'+(d.type==='meat'?'荤':'素')+'</span>'
@@ -485,13 +493,15 @@ function renderEat(){
       +'<button class="add-btn" id="addBtn">添加</button></div>'
       +'<div class="add-msg" id="addMsg"></div>'
       +'<button class="mini-link" id="eatReset">恢复预置原料池</button>'
-      +'<div class="foot" style="text-align:left;margin-top:12px">换菜次数所有人同步。自定义原料保存在这台设备上；加了新原料后菜单会和别人不一样，点「分享这份菜单」把链接发给对方，对方打开看到的就是同一份。</div>'
+      +'<div class="foot" style="text-align:left;margin-top:12px">原料池、荤素搭配和换菜次数都云端同步：谁加原料或点「不想吃」，其他人刷新就看到同一份。连不上云端时自动用本机数据。</div>'
       +'</div>';
     const reroll=()=>{
       rr.count++;draw();
-      fetch(rrBase+'hit/'+rrNs+rrKey).then(r=>r.ok?r.json():null).then(d=>{
-        if(d&&typeof d.value==='number'){rr.count=d.value;rr.synced=true;draw();}
-      }).catch(()=>{});
+      fetch(EAT_API+'/reroll',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({date:eatToday()})})
+        .then(r=>r.ok?r.json():null).then(d=>{
+          if(d&&d.reroll){rr.count=d.reroll.count;rr.synced=true;draw();}
+        }).catch(()=>{});
     };
     $('#eatGo').onclick=reroll;$('#eatNo').onclick=reroll;
     $('#eatShare').onclick=async()=>{
@@ -501,8 +511,8 @@ function renderEat(){
       try{await navigator.clipboard.writeText(url);msg.textContent='链接已复制，发给对方打开就是这份菜单';msg.className='add-msg ok';}
       catch(e){msg.textContent=url;msg.className='add-msg';}
     };
-    $('#cfgTotal').onchange=e=>{cfg.total=+e.target.value;if(cfg.meat>cfg.total)cfg.meat=cfg.total;eatSave('eat_cfg',cfg);draw();};
-    $('#cfgMeat').onchange=e=>{cfg.meat=+e.target.value;eatSave('eat_cfg',cfg);draw();};
+    $('#cfgTotal').onchange=e=>{cfg.total=+e.target.value;if(cfg.meat>cfg.total)cfg.meat=cfg.total;eatSave('eat_cfg',cfg);draw();pushCloud();};
+    $('#cfgMeat').onchange=e=>{cfg.meat=+e.target.value;eatSave('eat_cfg',cfg);draw();pushCloud();};
     $('#segMeat').onclick=()=>{addType='meat';draw();};
     $('#segVeg').onclick=()=>{addType='veg';draw();};
     const doAdd=()=>{
@@ -518,7 +528,7 @@ function renderEat(){
       const removed=eatLoad('eat_removed',[]).filter(n=>n!==name);
       if(!(name in EAT_PRESET[addType])&&!custom[addType].includes(name))custom[addType].push(name);
       eatSave('eat_custom',custom);eatSave('eat_removed',removed);
-      draw();
+      draw();pushCloud();
       const m2=$('#addMsg');m2.textContent='已添加「'+name+'」到'+(addType==='meat'?'荤':'素')+'菜原料';m2.className='add-msg ok';
     };
     $('#addBtn').onclick=doAdd;
@@ -530,11 +540,11 @@ function renderEat(){
       const removed=eatLoad('eat_removed',[]);
       if(!removed.includes(name))removed.push(name);
       eatSave('eat_custom',custom);eatSave('eat_removed',removed);
-      draw();
+      draw();pushCloud();
     });
     $('#eatReset').onclick=()=>{
       eatSave('eat_custom',{meat:[],veg:[]});eatSave('eat_removed',[]);
-      draw();
+      draw();pushCloud();
     };
   };
   draw();
