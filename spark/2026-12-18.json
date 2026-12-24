@@ -6,15 +6,15 @@
   },
   {
    "type": "h",
-   "text": "Unpredictability is the glue"
+   "text": "Unpredictability 是那层胶水"
   },
   {
    "type": "p",
-   "text": "原理不难懂：如果每次按按钮都出食，动物学到的是「button = food」；一旦食物停了，它很快发现规律变了，行为迅速消退（extinction）。但如果出食本来就时有时无，**「这次没奖」不携带任何 new information**——它和过去无数次没出食的经历一模一样，于是行为可以持续成千上万次而不减弱。部分强化让消退变得难以察觉，这叫 partial reinforcement extinction effect。"
+   "text": "原理不难懂：如果每次按按钮都出食，动物学到的是「button = food」；一旦食物停了，它很快发现规律变了，行为迅速消退（extinction）。但如果出食本来就时有时无，**「这次没奖」不携带任何 new information**——它和过去无数次没出食的经历一模一样，于是行为可以持续成千上万次而不减弱。部分强化让消退变得难以察觉，这叫 partial reinforcement extinction（部分强化消退效应）。"
   },
   {
    "type": "p",
-   "text": "把镜头转到日常：scrolling 时下一条可能有趣、可能无聊，that's variable-ratio in action；游戏抽卡、盲盒、甚至「这次说不定抢到容量」的等待感，都有同一成分。设计者不需要让奖励更丰厚，只要让它 **more unpredictable**，行为就自动变得更持久。"
+   "text": "把镜头转到日常：scrolling 时下一条可能有趣、可能无聊，这就是 variable-ratio 在起作用；游戏抽卡、盲盒、甚至「这次说不定抢到容量」的等待感，都有同一成分。设计者不需要让奖励更丰厚，只要让它 **more unpredictable**，行为就自动变得更持久。"
   },
   {
    "type": "h",
