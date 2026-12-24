@@ -433,13 +433,14 @@ function renderEat(){
   }catch(e){shared=null;}
   let cfg=shared&&shared.cfg?shared.cfg:eatLoad('eat_cfg',{total:2,meat:1});
   let rr={date:eatToday(),count:0,synced:false};
-  const EAT_API='https://guokeli-eat.oldchanplaygame.workers.dev';
+  const EAT_APIS=['https://eat.oldchanplaygame.dpdns.org','https://guokeli-eat.oldchanplaygame.workers.dev'];
+  const eatFetch=(path,opts)=>fetch(EAT_APIS[0]+path,opts).catch(()=>fetch(EAT_APIS[1]+path,opts));
   const pushCloud=()=>{
-    fetch(EAT_API+'/state',{method:'POST',headers:{'Content-Type':'application/json'},
+    eatFetch('/state',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({custom:eatLoad('eat_custom',{meat:[],veg:[]}),removed:eatLoad('eat_removed',[]),cfg:cfg})})
       .then(r=>r.ok?r.json():null).then(d=>{if(d){rr.synced=true;draw();}}).catch(()=>{});
   };
-  fetch(EAT_API+'/state').then(r=>r.ok?r.json():null).then(d=>{
+  eatFetch('/state').then(r=>r.ok?r.json():null).then(d=>{
     if(!d)return;
     eatSave('eat_custom',d.custom||{meat:[],veg:[]});
     eatSave('eat_removed',d.removed||[]);
@@ -497,7 +498,7 @@ function renderEat(){
       +'</div>';
     const reroll=()=>{
       rr.count++;draw();
-      fetch(EAT_API+'/reroll',{method:'POST',headers:{'Content-Type':'application/json'},
+      eatFetch('/reroll',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({date:eatToday()})})
         .then(r=>r.ok?r.json():null).then(d=>{
           if(d&&d.reroll){rr.count=d.reroll.count;rr.synced=true;draw();}
