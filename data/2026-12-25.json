@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-25",
+ "weekday": "星期五",
+ "sections": [
+  {
+   "title": "🔥 今日头条",
+   "items": [
+    {
+     "title": "俄乌圣诞停火首日互指违规，远程打击暂未恢复",
+     "summary": "美国斡旋的48小时停火周三晚生效、圣诞夜到期，俄乌互指对方以无人机和炮火违规，美联社称双方说法均无法独立核实；欧洲多国呼吁停火连续延至1月8日",
+     "source": "AP",
+     "url": "https://www.military.com/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire"
+    },
+    {
+     "title": "特朗普称将很快签署AI芯片出口管制法案",
+     "summary": "特朗普周四对NBC表示将批准收紧中国获取美国敏感芯片技术的法案；法案还将影响荷兰、日本等芯片设备盟友，中方此前被曝考虑以稀土限制回应",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
+    },
+    {
+     "title": "刚果（金）首都洪灾一周致115人死亡",
+     "summary": "金沙萨暴雨洪水周一至周四已致115人死亡、12人失踪，逾5600户受灾、至少10家医疗设施受损，卫生部门警告霍乱风险",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/africa/floods-kill-115-congos-capital-this-week-health-ministry-report-shows-2026-12-24/"
+    },
+    {
+     "title": "中国公布2027年八次航天飞行任务，嫦娥七号探月球南极",
+     "summary": "任务包括神舟二十五、二十六号，天舟十一号，梦舟一号、轻舟一号、长征十号验证、嫦娥七号与揽月一号；嫦娥七号将以绕、落、巡、飞跃探测月球南极",
+     "source": "中国日报网",
+     "url": "https://cn.chinadaily.com.cn/a/202612/24/WS6b2d1b16e4b0e14252fd31fa.html"
+    },
+    {
+     "title": "土耳其与伊拉克签署发展之路运输项目协议",
+     "summary": "两国就项目建设与融资安排签署谅解备忘录，伊拉克石油收入将存入土耳其项目账户用于基建与承包商付款，计划2027年1至2月开工",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/middle-east/turkey-iraq-sign-agreement-transport-project-ministry-says-2026-12-24/"
+    }
+   ]
+  },
+  {
+   "title": "🤖 AI / 科技",
+   "items": [
+    {
+     "title": "智谱GLM-5.4开放7540亿参数权重，8位版约780GB",
+     "summary": "Z.ai于12月23日在Hugging Face发布Loop Transformer旗舰权重，支持vLLM、SGLang等本地部署；许可证允许商用，但年收入逾10亿美元的模型即服务运营商须先通过安全审查",
+     "source": "toolsift.ai",
+     "url": "https://toolsift.ai/llm-news/2026-12-24/"
+    },
+    {
+     "title": "微软将Claude Opus 5.6与Sonnet 5.6推向Copilot与Office",
+     "summary": "微软12月22日起向符合条件的Copilot、Word、Excel和PowerPoint用户滚动推出两款模型，Anthropic于12月21日发布该系列",
+     "source": "AI.info",
+     "url": "https://ai.info/daily/2026-12-24"
+    },
+    {
+     "title": "奥特曼提议设联邦机构为前沿AI设定能力上限",
+     "summary": "提案主张只监管少数能造成灾难性危害的系统、以safety case作为突破共同能力上限的前提，并最终限制AI相对人类的智能水平；目前仅为提案、无配套法案",
+     "source": "aibacon.net",
+     "url": "https://aibacon.net/posts/altman-five-principles-federal-ai-agency-capability-limits-dec-23.html"
+    },
+    {
+     "title": "OpenAI要求所有使用推理的研究任务先获批safety case",
+     "summary": "每份safety case须说明模型对齐、限制模型外泄与异常行为监控，并由中央系统自动强制执行",
+     "source": "AI.info",
+     "url": "https://ai.info/daily/2026-12-24"
+    },
+    {
+     "title": "新加坡医疗集团疑遭AI辅助攻击，110万人信息被访问",
+     "summary": "NHG Health客户管理系统8至9月三次遭未授权访问，涉及姓名、联系方式与身份证号等；官方称暂无数据被篡改、下载或外泄证据，病历与财务系统未受影响",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/litigation/singapore-healthcare-group-targeted-suspected-ai-hack-over-1-million-residents-2026-12-24/"
+    }
+   ]
+  },
+  {
+   "title": "💻 开源 / GitHub 今日热门",
+   "items": [
+    {
+     "title": "HuhDept/WinRust",
+     "summary": "用Rust重写Windows任务栏、文件管理器、NTFS搜索、任务管理器与磁盘清理，单个安装程序交付",
+     "source": "⭐13,170 · 今日+2,032",
+     "url": "https://github.com/HuhDept/WinRust"
+    },
+    {
+     "title": "anomalyco/blood",
+     "summary": "主打极速的系统编程语言，带refinement types与增量检查，可编译到原生代码与WebAssembly",
+     "source": "⭐9,598 · 今日+1,236",
+     "url": "https://github.com/anomalyco/blood"
+    },
+    {
+     "title": "kalil0321/reverse-api-engineer",
+     "summary": "把任意网站逆向成带类型的API客户端，配合Claude Code、Codex、Cursor与OpenCode使用",
+     "source": "⭐9,912 · 今日+686",
+     "url": "https://github.com/kalil0321/reverse-api-engineer"
+    },
+    {
+     "title": "NVIDIA/NOCA",
+     "summary": "英伟达开源的computer-use智能体与CLI，在隔离目标机上操作桌面、浏览器与终端",
+     "source": "⭐12,228 · 今日+584",
+     "url": "https://github.com/NVIDIA/NOCA"
+    },
+    {
+     "title": "google-gemini/demolab",
+     "summary": "用于构建和复现Gemini模型演示的skills、prompts与脚本合集",
+     "source": "⭐9,344 · 今日+421",
+     "url": "https://github.com/google-gemini/demolab"
+    }
+   ]
+  }
+ ]
+}
