@@ -14,7 +14,7 @@
   },
   {
    "type": "h",
-   "text": "Exactly-once: it's the effect, not the sending"
+   "text": "Exactly-once：关键在 effect，不在 sending"
   },
   {
    "type": "p",
@@ -22,7 +22,7 @@
   },
   {
    "type": "p",
-   "text": "实现这个效果的钥匙叫 **idempotency（幂等性）**：同一个 operation，执行一次和多次，result 相同。生活里电梯按钮就是幂等的——按十次和按一次，电梯都只来一趟；而往汤里加盐不是幂等的，加十次就齁了。技术上，客户端给每次操作生成一个唯一的 idempotency key，重试时带**同一个** key，服务端发现这个 key 处理过，就直接返回上次的结果，no duplicate execution。支付公司 Stripe 就是这么做的：连接出错时带着同一个 key 重试，不会重复扣款或重复建单。"
+   "text": "实现这个效果的钥匙叫 **idempotency（幂等性）**：同一个 operation，执行一次和多次，result 相同。生活里电梯按钮就是幂等的——按十次和按一次，电梯都只来一趟；而往汤里加盐不是幂等的，加十次就齁了。技术上，客户端给每次操作生成一个唯一的 idempotency key，重试时带**同一个** key，服务端发现这个 key 处理过，就直接返回上次的结果，不重复 execution。支付公司 Stripe 就是这么做的：连接出错时带着同一个 key 重试，不会重复扣款或重复建单。"
   },
   {
    "type": "h",
@@ -30,11 +30,11 @@
   },
   {
    "type": "p",
-   "text": "其实这类脚本通常已经无意识地在用这个思想了：watchdog 重启时，先检查本地的 success 记录在不在，在就直接进入下一阶段、不重复创建——这就是一个 local idempotency guard。但它有个盲区：如果实例建好了、本地记录还没来得及写进程就挂了，重启后它会以为没抢到。更完整的设计是重试前先 **reconciliation（对账）**：去服务端查一遍有没有同名实例已经存在，用真实状态校准本地记录。这正是「先拿证据确认根源，再动手」这条规矩，in system-design form。"
+   "text": "其实这类脚本通常已经无意识地在用这个思想了：watchdog 重启时，先检查本地的 success 记录在不在，在就直接进入下一阶段、不重复创建——这就是一个 本地 idempotency guard。但它有个盲区：如果实例建好了、本地记录还没来得及写进程就挂了，重启后它会以为没抢到。更完整的设计是重试前先 **reconciliation（对账）**：去服务端查一遍有没有同名实例已经存在，用真实状态校准本地记录。这正是「先拿证据确认根源，再动手」这条规矩，换成 system-design 的说法。"
   },
   {
    "type": "h",
-   "text": "Retry storms: when good intentions backfire"
+   "text": "Retry storm：好意如何 backfire"
   },
   {
    "type": "p",
