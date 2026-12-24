@@ -2,11 +2,11 @@
  "body": [
   {
    "type": "p",
-   "text": "先猜一个数：一家店平均每小时进 30 位顾客，每位平均停留 20 分钟，店里平均有多少人？答案是 10 人——30 × (1/3 小时)。这就是 **Little's Law**：**L = λW**，系统中平均数量（L）等于 arrival rate（到达率 λ）乘以 average time in system（平均停留时间 W）。John Little 在 1961 年证明它在极一般的条件下成立：regardless of the arrival pattern, the service distribution, or the queue discipline，只要系统长期稳定，这条关系就成立。"
+   "text": "先猜一个数：一家店平均每小时进 30 位顾客，每位平均停留 20 分钟，店里平均有多少人？答案是 10 人——30 × (1/3 小时)。这就是 **Little's Law**：**L = λW**，系统中平均数量（L）等于 arrival rate（到达率 λ）乘以 average time in system（平均停留时间 W）。John Little 在 1961 年证明它在极一般的条件下成立：不管 arrival pattern、service 分布还是 queue discipline 如何，只要系统长期稳定，这条关系就成立。"
   },
   {
    "type": "h",
-   "text": "Why it's almost too powerful"
+   "text": "为什么它 powerful 得有点过分"
   },
   {
    "type": "p",
@@ -26,7 +26,7 @@
   }
  ],
  "date": "2026-12-20",
- "lead": "L = λW。Three symbols, proved in 1961，至今在工厂、医院和软件系统里天天被用。",
+ "lead": "L = λW。三个符号，proved in 1961，至今在工厂、医院和软件系统里天天被用。",
  "questions": [
   {
    "answer": "B，10 人。L = λW = 30 人/小时 × 1/3 小时 = 10 人。",
