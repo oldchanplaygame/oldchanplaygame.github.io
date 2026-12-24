@@ -6,11 +6,11 @@
   },
   {
    "type": "h",
-   "text": "Three words: prior, likelihood, posterior"
+   "text": "三个词：prior、likelihood、posterior"
   },
   {
    "type": "p",
-   "text": "Bayes' theorem 说的是：**posterior ∝ likelihood × prior**。prior 是看到证据之前你对这件事的判断；likelihood 是「if the hypothesis is true, how likely is this evidence」；posterior 是更新之后的新判断。关键在分母里藏着的另一半：**如果假设不成立，看到同样证据的概率有多大**。证据的价值不取决于它多符合你的猜测，而取决于它在两种解释下出现的概率之比——the likelihood ratio。"
+   "text": "Bayes' theorem 说的是：**posterior ∝ likelihood × prior**。prior 是看到证据之前你对这件事的判断；likelihood 是「假设为真时，这份 evidence 有多常见」；posterior 是更新之后的新判断。关键在分母里藏着的另一半：**如果假设不成立，看到同样证据的概率有多大**。证据的价值不取决于它多符合你的猜测，而取决于它在两种解释下出现的概率之比——the likelihood ratio。"
   },
   {
    "type": "p",
@@ -22,7 +22,7 @@
   },
   {
    "type": "p",
-   "text": "「Mac 异地登录」这类 security alert 就是同构的问题：账号真被盗是 low-probability event（prior 低），而你自己换设备、用代理、浏览器更新都可能触发提醒（假设不成立时证据也不罕见）。所以单条提醒的 posterior 并不高，worth a look, but not worth panicking。反过来，如果同时出现改密码邮件、陌生设备加陌生国家、从未用过的应用授权——three independent pieces of evidence，likelihood ratio 连乘，posterior 就会迅速冲高。这正是排查问题时「先拿日志证据、再动手」的数学版：**不要问 evidence 是否符合猜测，要问它在 alternative explanation 下有多罕见**。"
+   "text": "「Mac 异地登录」这类 security alert 就是同构的问题：账号真被盗是 low-probability event（prior 低），而你自己换设备、用代理、浏览器更新都可能触发提醒（假设不成立时证据也不罕见）。所以单条提醒的 posterior 并不高，值得看一眼，不值得 panic。反过来，如果同时出现改密码邮件、陌生设备加陌生国家、从未用过的应用授权——三份 independent evidence，likelihood ratio 连乘，posterior 就会迅速冲高。这正是排查问题时「先拿日志证据、再动手」的数学版：**不要问 evidence 是否符合猜测，要问它在 alternative explanation 下有多罕见**。"
   },
   {
    "type": "p",
