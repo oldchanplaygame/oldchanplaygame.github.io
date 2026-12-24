@@ -427,8 +427,13 @@ function eatMenu(pool,cfg,reroll){
 function renderEat(){
   document.title='今晚吃啥 · 果壳里的魚🐟';
   let cfg=eatLoad('eat_cfg',{total:2,meat:1});
-  let rr=eatLoad('eat_reroll',{date:'',count:0});
-  if(rr.date!==eatToday()){rr={date:eatToday(),count:0};eatSave('eat_reroll',rr);}
+  let rr={date:eatToday(),count:0,synced:false};
+  const rrKey='eat-'+eatToday().replace(/-/g,'');
+  const rrBase='https://abacus.jasoncameron.dev/';
+  const rrNs='guokeli-yu-eat/';
+  fetch(rrBase+'get/'+rrNs+rrKey).then(r=>r.ok?r.json():{value:0}).then(d=>{
+    rr.count=d.value||0;rr.synced=true;draw();
+  }).catch(()=>{});
   let addType='meat';
   const draw=()=>{
     const pool=eatPool();
@@ -443,7 +448,7 @@ function renderEat(){
     $('#app').innerHTML=
       '<div class="topbar"><a class="back" href="#/">← 首页</a><h1 class="serif">今晚吃啥 🍳</h1></div>'
       +'<div class="sub">菜单按日期生成：今天谁打开看到的都一样，点「不想吃」才换一份</div>'
-      +'<div class="menu-card"><div class="menu-date">'+eatToday()+' · '+weekdayOf(eatToday())+' · 今日菜单'+(rr.count?'（已换 '+rr.count+' 次）':'')+'</div>'
+      +'<div class="menu-card"><div class="menu-date">'+eatToday()+' · '+weekdayOf(eatToday())+' · 今日菜单'+(rr.count?'（今天已换 '+rr.count+' 次'+(rr.synced?' · 所有人同步':'')+'）':'')+'</div>'
       +(menu.length?menu.map(d=>'<div class="dish"><span class="name serif">'+esc(d.dish)+'</span>'
         +'<span class="tag '+d.type+'">'+(d.type==='meat'?'荤':'素')+'</span>'
         +'<div class="ing">主料 · '+esc(d.ing)+'</div></div>').join('')
@@ -463,9 +468,14 @@ function renderEat(){
       +'<button class="add-btn" id="addBtn">添加</button></div>'
       +'<div class="add-msg" id="addMsg"></div>'
       +'<button class="mini-link" id="eatReset">恢复预置原料池</button>'
-      +'<div class="foot" style="text-align:left;margin-top:12px">自定义原料保存在这台设备上；换设备看到的是预置池。菜单由日期决定，所以同一天大家看到同一份。</div>'
+      +'<div class="foot" style="text-align:left;margin-top:12px">换菜次数所有人同步：谁点「不想吃」，大家看到的菜单一起换。自定义原料暂时保存在这台设备上，换设备看到的是预置池。</div>'
       +'</div>';
-    const reroll=()=>{rr.count++;eatSave('eat_reroll',rr);draw();};
+    const reroll=()=>{
+      rr.count++;draw();
+      fetch(rrBase+'hit/'+rrNs+rrKey).then(r=>r.ok?r.json():null).then(d=>{
+        if(d&&typeof d.value==='number'){rr.count=d.value;rr.synced=true;draw();}
+      }).catch(()=>{});
+    };
     $('#eatGo').onclick=reroll;$('#eatNo').onclick=reroll;
     $('#cfgTotal').onchange=e=>{cfg.total=+e.target.value;if(cfg.meat>cfg.total)cfg.meat=cfg.total;eatSave('eat_cfg',cfg);draw();};
     $('#cfgMeat').onchange=e=>{cfg.meat=+e.target.value;eatSave('eat_cfg',cfg);draw();};
