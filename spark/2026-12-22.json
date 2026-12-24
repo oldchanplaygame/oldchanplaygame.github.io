@@ -6,7 +6,7 @@
   },
   {
    "type": "h",
-   "text": "Three kinds of load, only one is worth cutting"
+   "text": "三种 load，只有一种值得砍"
   },
   {
    "type": "p",
@@ -18,11 +18,11 @@
   },
   {
    "type": "h",
-   "text": "Outsource memory to the environment"
+   "text": "把 memory outsource 给环境"
   },
   {
    "type": "p",
-   "text": "解法不是更自律，而是降低每次决策的成本：固定位置只设少数几个 default landing spots，让放回去变成不用想的动作；用透明收纳和标签把「remember where it goes」变成「see where it goes」；把高频物品放在使用地点一步之内。这叫 cognitive offloading（认知卸载）——和写 to-do list、给脚本加 watchdog 是同一招：**不信任 memory，信任 system**。专家和新手的差距也在这里：专家不是 slots 更多，而是每个 chunk 里 pack 得更多，一个槽位装下一整套动作。"
+   "text": "解法不是更自律，而是降低每次决策的成本：固定位置只设少数几个 default 落点，让放回去变成不用想的动作；用透明收纳和标签把「记住东西该放哪」变成「see where it goes」；把高频物品放在使用地点一步之内。这叫 cognitive offloading（认知卸载）——和写 to-do list、给脚本加 watchdog 是同一招：**不信任 memory，信任 system**。专家和新手的差距也在这里：专家不是 slots 更多，而是每个 chunk 里 pack 得更多，一个槽位装下一整套动作。"
   },
   {
    "type": "p",
@@ -30,7 +30,7 @@
   }
  ],
  "date": "2026-12-22",
- "lead": "Working memory 只有约 4 个槽位。把生活系统设计成不需要记性，比要求自己（或别人）more self-discipline 有效得多。",
+ "lead": "Working memory 只有约 4 个槽位。把生活系统设计成不需要记性，比要求自己（或别人）更强的 self-discipline 有效得多。",
  "questions": [
   {
    "answer": "A，约 4 个组块。Miller 的 7±2 是早期估计，Cowan 等后续研究把注意力焦点容量修正到约 4 个组块。",
