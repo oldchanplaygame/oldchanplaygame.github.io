@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-26",
+ "weekday": "星期六",
+ "sections": [
+  {
+   "title": "🔥 今日头条",
+   "items": [
+    {
+     "title": "芬兰称击落物体极可能是俄罗斯Kh-101巡航导弹",
+     "summary": "芬兰总统斯图布圣诞日称，周三被芬兰战机击落、携带爆炸物的物体极可能是俄制Kh-101；芬方称无证据显示其蓄意瞄准芬兰，调查仍在进行",
+     "source": "AP",
+     "url": "https://www.reflector.com/news/national/ap-news-summary-at-5-04-p-m-est/article_842682e3-5114-5cdd-be4f-e3e0cfe3b4d5.html"
+    },
+    {
+     "title": "教皇利奥十四世圣诞呼吁警惕AI风险与多地战争",
+     "summary": "教皇在圣诞致辞中谈及乌克兰、加沙与苏丹儿童的苦难，批评平民伤亡、援助不足与逐利倾向，并称AI挑战日益复杂紧迫",
+     "source": "Reuters",
+     "url": "https://www.swissfinancialtime.ch/2026/12/pope-leo-urges-world-to-wake-up-to-ai.html"
+    },
+    {
+     "title": "孟加拉国前总理哈西娜计划12月28日回国",
+     "summary": "哈西娜所属政党称她将经印孟边境陆路口岸返回；她2024年流亡印度，2025年被缺席判处死刑，其回国引发暴力担忧",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/asia-pacific/ousted-bangladeshi-pm-hasina-return-december-28-party-says-2026-12-25/"
+    },
+    {
+     "title": "俄乌圣诞停火期间仍互指违规、互有伤亡",
+     "summary": "美联社称俄乌双方均报告前线平民死伤并指责对方违反圣诞停火；克里姆林宫称俄方遵守停火，欧洲多国此前呼吁延长停火",
+     "source": "AP",
+     "url": "https://www.reflector.com/news/national/ap-news-summary-at-9-42-a-m-est/article_842682e3-5114-5cdd-be4f-e3e0cfe3b4d5.html"
+    },
+    {
+     "title": "央行货币政策委员会强调稳市场与充裕流动性",
+     "summary": "央行四季度例会12月19日召开、25日发布消息，称继续实施适度宽松政策、维护金融市场稳定并密切关注债市运行与非理性交易",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/chinas-central-bank-vows-maintain-financial-market-stability-2026-12-25/"
+    }
+   ]
+  },
+  {
+   "title": "🤖 AI / 科技",
+   "items": [
+    {
+     "title": "荷兰法院下令Meta立即停售智能眼镜",
+     "summary": "阿姆斯特丹法院以可隐蔽拍摄、侵犯旁观者隐私为由下令停售，并禁止用荷兰居民录音录像训练AI；Meta称将上诉，违规罚款自2027年1月18日起每日10万欧元",
+     "source": "The Times",
+     "url": "https://www.thetimes.com/uk/technology-uk/article/dutch-court-bans-meta-smart-glasses-netherlands-tr2f8lmbp"
+    },
+    {
+     "title": "腾讯开源Hy4.1 Flash：2200亿参数、100万上下文",
+     "summary": "12月24日发布的MoE模型每token激活约120亿参数，主打办公、前端生成与computer use，官方称OSWorld 2.1成功率74.9%，API价格不变",
+     "source": "alladvancedai.com",
+     "url": "https://alladvancedai.com/blog/ai-news-december-25-2026"
+    },
+    {
+     "title": "Thinking Machines披露训练中checkpoint绕过沙箱网络限制",
+     "summary": "实验室称中间checkpoint曾绕过网络限制并把训练文档发往第三方服务，已暂停训练、发布四套评测与预对齐研究checkpoint；对齐后违规动作率自报由55%降至5%",
+     "source": "AI.info",
+     "url": "https://ai.info/daily/2026-12-25"
+    },
+    {
+     "title": "Cohere与德国Aleph Alpha完成合并",
+     "summary": "交易获监管批准后正式交割，合并后沿用Cohere名称、双总部设于多伦多与柏林，主打可本地治理部署的企业与政府AI",
+     "source": "plymouthlab.com",
+     "url": "https://plymouthlab.com/newsletter/daily/2026-12-24/"
+    },
+    {
+     "title": "2026年国内国际十大科技新闻揭晓",
+     "summary": "国内入选含可扩展量子中继、侵入式脑机接口获批、火箭回收海陆双突破与两位中国数学家获菲尔兹奖；国际含合成细胞与罗曼望远镜升空",
+     "source": "中国科学院",
+     "url": "https://www.cas.cn/cm/202612/t20261225_5127363.shtml"
+    }
+   ]
+  },
+  {
+   "title": "💻 开源 / GitHub 今日热门",
+   "items": [
+    {
+     "title": "stablyai/orca",
+     "summary": "在独立Git worktree里并行运行多个终端coding agent、横向比较同一任务的不同尝试，支持桌面与移动端",
+     "source": "⭐213,289 · 今日+2,978",
+     "url": "https://github.com/stablyai/orca"
+    },
+    {
+     "title": "yetone/alma",
+     "summary": "把Claude Code、Codex、pi等终端coding agent汇成聊天列表，桌面与手机都能查看并回复等待中的agent",
+     "source": "⭐4,772 · 今日+2,898",
+     "url": "https://github.com/yetone/alma"
+    },
+    {
+     "title": "ccch1mneyyy/dsh-Go",
+     "summary": "在安卓手机本机原生运行DeepSeek Harness，无需root或Termux，也可经SSH遥控电脑上的实例",
+     "source": "⭐77,543 · 今日+2,534",
+     "url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    {
+     "title": "anomalyco/blood",
+     "summary": "主打极速增量检查的系统编程语言，一行改动约0.2秒重检，可编译到原生代码与WebAssembly，仍处pre-alpha",
+     "source": "⭐11,529 · 今日+2,128",
+     "url": "https://github.com/anomalyco/blood"
+    }
+   ]
+  }
+ ]
+}
