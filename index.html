@@ -40,13 +40,10 @@ a{color:inherit}
 /* ---------- interact: 顶/踩 + danmaku ---------- */
 .interact{margin-top:30px;text-align:center}
 .interact-btns{display:flex;gap:12px;justify-content:center}
-.interact-btns button{background:var(--card);color:var(--text);border:1px solid var(--border);
-  border-radius:99px;padding:8px 20px;font-size:14px;cursor:pointer;box-shadow:var(--shadow);
-  transition:border-color .15s ease,background .15s ease,transform .1s ease}
-.interact-btns button:hover{border-color:var(--gold)}
-.interact-btns button:active{transform:scale(.96)}
-.interact-btns button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:650}
-.interact-btns button:disabled{opacity:.55;cursor:wait}
+.interact-btns button{display:inline-flex;flex-direction:column;align-items:center;gap:1px;
+  background:var(--card);color:var(--text);border:1px solid var(--border);
+  border-radius:16px;padding:7px 20px 6px;font-size:12.5px;cursor:pointer;box-shadow:var(--shadow)}
+.interact-btns button .ico{font-size:17px;line-height:1.25}
 .msg-box{max-width:480px;margin:16px auto 0;background:var(--card);border:1px solid var(--border);
   border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);text-align:left}
 .msg-title{font-size:14.5px;font-weight:650;margin-bottom:10px}
@@ -322,8 +319,8 @@ function renderHome(){
     +'</div>'
     +'<div class="interact" id="interact">'
     +'<div class="interact-btns">'
-    +'<button id="btnUp" type="button">👍 顶一个</button>'
-    +'<button id="btnDown" type="button">👎 踩一脚</button>'
+    +'<button id="btnUp" type="button"><span class="ico">👍</span><span>顶一个</span></button>'
+    +'<button id="btnDown" type="button"><span class="ico">🦶</span><span>踩一脚</span></button>'
     +'</div>'
     +'<div class="msg-box" id="msgBox" hidden>'
     +'<div class="msg-title">老铁你想说点啥？</div>'
@@ -618,11 +615,6 @@ function initInteract(){
     toast.textContent=text;toast.classList.add('show');
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
   };
-  const highlight=()=>{
-    up.classList.toggle('on',stance==='up');
-    down.classList.toggle('on',stance==='down');
-  };
-  highlight();
   let uid=localStorage.getItem('board_uid');
   if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():'u'+Date.now()+'-'+Math.random().toString(36).slice(2,14));localStorage.setItem('board_uid',uid);}
   const postInteract=async s=>{
@@ -631,26 +623,33 @@ function initInteract(){
     if(!r.ok)throw new Error('interact '+r.status);
     return r.json();
   };
-  const onClick=async s=>{
-    if(!seq){
-      up.disabled=down.disabled=true;
-      try{
-        const d=await postInteract(s);
+  /* single click: record/switch stance silently, button look never changes.
+     rapid triple-click on the same button: open the message box. */
+  let interacting=false,clickLog=[];
+  const onClick=s=>{
+    const now=Date.now();
+    clickLog=clickLog.filter(c=>now-c.t<1000);
+    clickLog.push({s:s,t:now});
+    const last3=clickLog.slice(-3);
+    const triple=last3.length===3&&last3.every(c=>c.s===s);
+    if(triple)clickLog=[];
+    if(!seq&&!interacting){
+      interacting=true;stance=s;
+      postInteract(s).then(d=>{
         seq=d.seq;stance=d.stance;
         localStorage.setItem('board_seq',String(seq));
         localStorage.setItem('board_stance',stance);
-        highlight();
         showToast('么么哒，你是第 '+seq+' 个互动者');
-      }catch(e){showToast('网络开小差了，稍后再试');}
-      up.disabled=down.disabled=false;
-      return;
-    }
-    if(s!==stance){
-      stance=s;localStorage.setItem('board_stance',stance);highlight();
+      }).catch(()=>{showToast('网络开小差了，稍后再试');})
+        .finally(()=>{interacting=false;});
+    }else if(seq&&s!==stance){
+      stance=s;localStorage.setItem('board_stance',stance);
       postInteract(s).catch(()=>{});
     }
-    box.hidden=false;err.textContent='';
-    setTimeout(()=>input.focus(),60);
+    if(triple){
+      box.hidden=false;err.textContent='';
+      setTimeout(()=>input.focus(),60);
+    }
   };
   up.onclick=()=>onClick('up');
   down.onclick=()=>onClick('down');
