@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-27",
+ "weekday": "星期日",
+ "sections": [
+  {
+   "title": "🔥 今日头条",
+   "items": [
+    {
+     "title": "俄无人机坠入波兰境内，华沙称疑被乌军电子战干扰",
+     "summary": "波兰军方称一架俄无人机周六晚闯入领空约2分半、飞行约20公里后坠毁于东南部村庄附近，无人受伤、无财产损失，初步评估其航线被乌军电子战扰乱",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/business/aerospace-defense/poland-says-russian-drone-crashed-its-territory-2026-12-26/"
+    },
+    {
+     "title": "中国公布2027年8次航天飞行：嫦娥七号与揽月一号在列",
+     "summary": "中国载人航天工程办公室公布2027年计划，含神舟25/26号、天舟11号及梦舟一号、轻舟一号、长征十号、嫦娥七号、揽月一号等试验飞行，为2030年前载人登月做准备",
+     "source": "新华社",
+     "url": "http://spanish.peopledaily.com.cn/n3/2026/1226/c92121-20533315.html"
+    },
+    {
+     "title": "以军空袭加沙致8人死亡，巴方称含一名儿童",
+     "summary": "路透援引加沙民防部门称以军周六多次空袭造成8名巴勒斯坦人死亡；以军称打击目标为武装人员，美方正推动哈马斯解除武装",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/middle-east/israeli-strikes-gaza-kill-eight-people-palestinian-officials-say-2026-12-26/"
+    },
+    {
+     "title": "尼日利亚圣诞礼品活动发生踩踏，至少20人死亡",
+     "summary": "路透援引包奇州州长称，民众周六聚集领取圣诞礼品时冲破大门引发踩踏，至少20人死亡、多人受伤；前一天南部城市同类活动亦致19人死亡",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/africa/christmas-crowd-crush-kills-least-20-northern-nigeria-governor-says-2026-12-26/"
+    },
+    {
+     "title": "年末寒潮进入最冷时段，多地气温刷新下半年新低",
+     "summary": "中央气象台继续发布寒潮蓝色预警，26至27日东部多地降温6至10℃、局地超12℃，27日晨0℃线南压至华南北部，27日白天起南北气温陆续回升",
+     "source": "中国日报",
+     "url": "https://cnews.chinadaily.com.cn/a/202612/26/WS6b2f58c2e4b0e14252fd36b0.html"
+    }
+   ]
+  },
+  {
+   "title": "🤖 AI / 科技",
+   "items": [
+    {
+     "title": "蚂蚁开源Ling-3.3-flash：5600亿参数、MIT协议",
+     "summary": "inclusionAI发布原生多模态MoE模型，每token激活250亿参数、100万上下文，权重以MIT协议上架Hugging Face与ModelScope；官方称同规模吞吐最高提升2.75倍，分数多为自报",
+     "source": "Business Wire",
+     "url": "https://www.businesswire.com/news/home/20261225944009/en/Ant-Group-Open-Sources-Ling-3.3-flash-with-Major-Agentic-Gains-and-Up-to-2.75x-Throughput-at-the-Same-Model-Scale"
+    },
+    {
+     "title": "纽约签署全美最严数据中心法，36MW以上暂停新建",
+     "summary": "州长签署《负责任数据中心发展法》：36MW以上超大规模项目许可暂停延长至2027年底，20MW以上取消州销售税优惠、2040年前70%用电须为可再生能源",
+     "source": "纽约州长办公室",
+     "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law"
+    },
+    {
+     "title": "日本批准五年增长计划，官民投资约160万亿日元押注AI与芯片",
+     "summary": "日本内阁25日通过增长战略执行计划，未来约五年在17个战略领域动员约160万亿日元官民投资，其中半导体与物理AI约39.4万亿日元",
+     "source": "AI Podium",
+     "url": "https://ai-podium.com/ai-news-top-10-26-december-2026/"
+    },
+    {
+     "title": "DeepMind基准：顶尖AI agent仍约三成日常委托任务失败",
+     "summary": "Google DeepMind与高校合作的MultiVerse基准显示，顶级agent在模拟邮箱、聊天等日常工具委托任务中约30%失败，基于会议录音改文件的成功率仅约4%",
+     "source": "Kim Kyung-jin AI Institute",
+     "url": "https://kimkj.com/en/ai-board-en/?mod=document&uid=26100"
+    },
+    {
+     "title": "美芯片出口管制法案待签，中方称将采取坚决反制",
+     "summary": "特朗普称将签署收紧对华先进AI芯片出口管制的法案，期限据报为1月1日；中国商务部与外交部周五表示坚决反对并将采取坚决反制措施",
+     "source": "BALCOM",
+     "url": "https://balcom.ai/news/briefing/2026-12-26/"
+    }
+   ]
+  },
+  {
+   "title": "💻 开源 / GitHub 今日热门",
+   "items": [
+    {
+     "title": "kalil0321/reverse-api-engineer",
+     "summary": "观察网站实际行为、逆向生成带类型的API客户端，可配合Claude Code、Codex、Cursor等coding agent使用",
+     "source": "⭐12,811 · 今日+1,504",
+     "url": "https://github.com/kalil0321/reverse-api-engineer"
+    },
+    {
+     "title": "Thysrael/Horizon",
+     "summary": "用LLM构建的个人新闻雷达，自动生成中英文每日简报，支持飞书机器人与MCP",
+     "source": "⭐19,526 · 今日+1,295",
+     "url": "https://github.com/Thysrael/Horizon"
+    },
+    {
+     "title": "future-agi/future-agi",
+     "summary": "开源的LLM与AI agent评测、观测与改进平台，含tracing、evals、仿真与guardrails，可自托管",
+     "source": "⭐6,451 · 今日+1,180",
+     "url": "https://github.com/future-agi/future-agi"
+    },
+    {
+     "title": "google-gemini/demolab",
+     "summary": "Google官方整理的Gemini模型demo复现用skills、prompts与脚本合集",
+     "source": "⭐10,753 · 今日+870",
+     "url": "https://github.com/google-gemini/demolab"
+    },
+    {
+     "title": "alibaba/open-code-review",
+     "summary": "阿里规模验证过的代码审查工具，确定性流水线加LLM agent混合架构，给出行级精确评论与多语言规则集",
+     "source": "⭐61,861 · 今日+469",
+     "url": "https://github.com/alibaba/open-code-review"
+    }
+   ]
+  }
+ ]
+}
