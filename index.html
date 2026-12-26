@@ -37,6 +37,40 @@ a{color:inherit}
 .module .meta{font-size:12.5px;color:var(--accent);display:flex;justify-content:space-between;align-items:center}
 .module .arrow{font-size:16px}
 .home-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;letter-spacing:.12em}
+/* ---------- interact: 顶/踩 + danmaku ---------- */
+.interact{margin-top:30px;text-align:center}
+.interact-btns{display:flex;gap:12px;justify-content:center}
+.interact-btns button{background:var(--card);color:var(--text);border:1px solid var(--border);
+  border-radius:99px;padding:8px 20px;font-size:14px;cursor:pointer;box-shadow:var(--shadow);
+  transition:border-color .15s ease,background .15s ease,transform .1s ease}
+.interact-btns button:hover{border-color:var(--gold)}
+.interact-btns button:active{transform:scale(.96)}
+.interact-btns button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:650}
+.interact-btns button:disabled{opacity:.55;cursor:wait}
+.msg-box{max-width:480px;margin:16px auto 0;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);text-align:left}
+.msg-title{font-size:14.5px;font-weight:650;margin-bottom:10px}
+.msg-row{display:flex;gap:9px}
+.msg-row input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);
+  border-radius:11px;padding:10px 13px;font-size:14.5px;outline:none}
+.msg-row input:focus{border-color:var(--accent)}
+.msg-row button{background:var(--accent);color:#fff;border:none;border-radius:11px;
+  padding:10px 20px;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.msg-row button:disabled{opacity:.55;cursor:wait}
+.msg-err{font-size:13px;color:#b5502f;margin-top:8px;min-height:17px}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.danmaku{position:relative;height:88px;margin-top:14px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.danmaku-item{position:absolute;left:100%;white-space:nowrap;font-size:14px;color:var(--muted);
+  animation-name:danmaku-fly;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform}
+@keyframes danmaku-fly{from{transform:translateX(0)}to{transform:translateX(-115vw)}}
+.danmaku-static{height:auto;color:var(--muted);font-size:14px;line-height:2}
+.board-toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);z-index:70;
+  background:var(--text);color:var(--bg);font-size:14px;padding:10px 22px;border-radius:99px;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+  max-width:88vw;text-align:center}
+.board-toast.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- inner pages ---------- */
 .topbar{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .back{text-decoration:none;color:var(--muted);font-size:13.5px;white-space:nowrap}
@@ -286,8 +320,24 @@ function renderHome(){
     +'<h2 class="serif">灵光一现</h2><p>每天一篇，沿着最近发展区往外推一步：案例、反问与跨学科联想，附可核实的来源。</p>'
     +'<div class="meta"><span>'+(spark?'最新 · '+esc(spark):'暂无记录')+'</span><span class="arrow">→</span></div></a>'
     +'</div>'
+    +'<div class="interact" id="interact">'
+    +'<div class="interact-btns">'
+    +'<button id="btnUp" type="button">👍 顶一个</button>'
+    +'<button id="btnDown" type="button">👎 踩一脚</button>'
+    +'</div>'
+    +'<div class="msg-box" id="msgBox" hidden>'
+    +'<div class="msg-title">老铁你想说点啥？</div>'
+    +'<div class="msg-row"><input id="msgInput" maxlength="60" placeholder="60 字以内，审核通过后飘成弹幕" autocomplete="off">'
+    +'<button id="msgSend" type="button">发送</button></div>'
+    +'<input class="hp-field" id="msgHp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+    +'<div class="msg-err" id="msgErr"></div>'
+    +'</div>'
+    +'<div class="danmaku" id="danmaku" hidden></div>'
+    +'<div class="board-toast" id="boardToast"></div>'
+    +'</div>'
     +'<div class="home-foot">栏目还会慢慢长出来 · 历史记录都在各自的页面里</div>';
   document.title='果壳里的魚🐟';
+  initInteract();
 }
 
 async function renderHotlist(date){
@@ -551,8 +601,131 @@ function renderEat(){
   draw();
 }
 
+/* ---------- interact: 顶/踩 + 留言弹幕 (pre-moderated) ---------- */
+const BOARD_APIS=['https://board.oldchanplaygame.dpdns.org','https://guokeli-board.oldchanplaygame.workers.dev'];
+const boardFetch=(path,opts)=>fetch(BOARD_APIS[0]+path,opts).catch(()=>fetch(BOARD_APIS[1]+path,opts));
+let boardTimers=[];
+function boardCleanup(){boardTimers.forEach(t=>clearTimeout(t));boardTimers=[];}
+function initInteract(){
+  const up=$('#btnUp'),down=$('#btnDown'),box=$('#msgBox'),input=$('#msgInput'),
+    send=$('#msgSend'),err=$('#msgErr'),toast=$('#boardToast'),stage=$('#danmaku');
+  if(!up||!down)return;
+  const pageStart=Date.now();
+  let seq=+(localStorage.getItem('board_seq')||0)||0;
+  let stance=localStorage.getItem('board_stance')||'';
+  let toastTimer=null;
+  const showToast=text=>{
+    toast.textContent=text;toast.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+  };
+  const highlight=()=>{
+    up.classList.toggle('on',stance==='up');
+    down.classList.toggle('on',stance==='down');
+  };
+  highlight();
+  let uid=localStorage.getItem('board_uid');
+  if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():'u'+Date.now()+'-'+Math.random().toString(36).slice(2,14));localStorage.setItem('board_uid',uid);}
+  const postInteract=async s=>{
+    const r=await boardFetch('/interact',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({stance:s,uid:uid})});
+    if(!r.ok)throw new Error('interact '+r.status);
+    return r.json();
+  };
+  const onClick=async s=>{
+    if(!seq){
+      up.disabled=down.disabled=true;
+      try{
+        const d=await postInteract(s);
+        seq=d.seq;stance=d.stance;
+        localStorage.setItem('board_seq',String(seq));
+        localStorage.setItem('board_stance',stance);
+        highlight();
+        showToast('么么哒，你是第 '+seq+' 个互动者');
+      }catch(e){showToast('网络开小差了，稍后再试');}
+      up.disabled=down.disabled=false;
+      return;
+    }
+    if(s!==stance){
+      stance=s;localStorage.setItem('board_stance',stance);highlight();
+      postInteract(s).catch(()=>{});
+    }
+    box.hidden=false;err.textContent='';
+    setTimeout(()=>input.focus(),60);
+  };
+  up.onclick=()=>onClick('up');
+  down.onclick=()=>onClick('down');
+  const doSend=async()=>{
+    const content=input.value.trim();
+    if(!content){err.textContent='先写点啥吧';return;}
+    send.disabled=true;err.textContent='';
+    try{
+      const r=await boardFetch('/message',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({content:content,hp:$('#msgHp').value,elapsed:Date.now()-pageStart})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok){err.textContent=d.error||'发送失败，稍后再试';}
+      else{input.value='';box.hidden=true;showToast('收到啦，审核通过就会飘出来');}
+    }catch(e){err.textContent='网络开小差了，稍后再试';}
+    send.disabled=false;
+  };
+  send.onclick=doSend;
+  input.onkeydown=e=>{if(e.key==='Enter')doSend();};
+
+  /* danmaku: loop through ALL approved messages, fetched in batches */
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let all=[],queue=[],lastId=0,loadedAll=false,fetching=false;
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  async function fetchBatch(){
+    if(fetching)return;fetching=true;
+    try{
+      const r=await boardFetch('/danmaku?after='+lastId+'&limit=100');
+      if(r.ok){
+        const d=await r.json();
+        for(const it of d.items||[]){all.push(it);lastId=Math.max(lastId,it.id);}
+        if(!d.has_more)loadedAll=true;
+        if(all.length)stage.hidden=false;
+        if(reduced&&all.length){
+          stage.classList.add('danmaku-static');
+          stage.innerHTML=all.slice(-5).map(it=>'<div>'+esc(it.content)+'</div>').join('');
+        }
+      }
+    }catch(e){}
+    fetching=false;
+  }
+  const lanes=[0,0,0]; // next-free timestamps
+  function spawn(){
+    boardTimers.push(setTimeout(spawn,1500+Math.random()*2000));
+    if(reduced||document.hidden||!stage||stage.hidden)return;
+    const rect=stage.getBoundingClientRect();
+    if(rect.bottom<0||rect.top>window.innerHeight)return;
+    if(!queue.length){
+      if(!loadedAll){fetchBatch();return;}
+      if(!all.length)return;
+      queue=shuffle(all.slice());
+      fetchBatch(); // pick up newly approved while looping
+    }
+    const now=Date.now();
+    const lane=lanes.indexOf(Math.min(...lanes));
+    if(lanes[lane]>now)return;
+    const item=queue.shift();
+    const el=document.createElement('span');
+    el.className='danmaku-item';
+    el.textContent=item.content;
+    el.style.top=(lane*29+4)+'px';
+    const textW=[...item.content].length*15+10;
+    const speed=52+Math.random()*16; // px per second
+    const dur=(rect.width+textW)/speed;
+    el.style.animationDuration=dur+'s';
+    lanes[lane]=now+(textW/speed)*1000+700;
+    el.addEventListener('animationend',()=>el.remove());
+    stage.appendChild(el);
+    if(queue.length<10&&!loadedAll)fetchBatch();
+  }
+  fetchBatch().then(()=>{if(!reduced)spawn();});
+}
+
 /* ---------- router ---------- */
 async function route(){
+  boardCleanup();
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   if(parts[0])parts[0]=parts[0].split('?')[0];
   window.scrollTo(0,0);
