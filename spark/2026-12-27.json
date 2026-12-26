@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-27",
+ "weekday": "星期日",
+ "title": "为什么「这次肯定来得及」总落空：planning fallacy",
+ "lead": "装修、写代码、赶去赴约——估时总偏乐观，而且明知上次也拖了。这不是记性差，是大脑默认用了一种必然偏乐观的估算法。",
+ "body": [
+  {
+   "type": "p",
+   "text": "先想一个场景：周末打算「两小时把小工具写完」，结果查文档、改环境、修一个莫名其妙的 bug，抬头已经天黑。下次你还是估两小时。心理学家 Daniel Kahneman 与 Amos Tversky 在 1979 年给这个现象起了名：**planning fallacy**——系统性低估完成一件事所需的时间、成本与风险，哪怕你清楚记得同类事情过去总超时。关键在后半句：知道，却依然估错。"
+  },
+  {
+   "type": "h",
+   "text": "inside view 与 outside view"
+  },
+  {
+   "type": "p",
+   "text": "他们把原因拆成两种视角。**inside view** 是盯着眼前这个计划：步骤列好、每步想象得顺顺利利，估时自然是「一切按计划」的版本。问题是，拖延你的从来不是计划内的步骤，而是计划外的意外——而意外按定义不在你的想象里。**outside view** 则反过来：先不看这个计划多特别，先问「这类事过去实际花了多久」。前者信息生动、感觉更懂行；后者枯燥，却把历次意外全都算进去了，因为它们真实发生过。"
+  },
+  {
+   "type": "p",
+   "text": "尺度放大后同样成立。悉尼歌剧院最初预算约 700 万澳元、计划四年建成，最终花了约 1.02 亿、晚了约十年。研究大型项目的 Bent Flyvbjerg 汇总了上万个项目，发现绝大多数超预算、超工期、收益不及预期，他称之为大型项目的 iron law。个人项目和国家工程，栽在同一个坑里，只是小数点位置不同。"
+  },
+  {
+   "type": "h",
+   "text": "解药：reference class forecasting"
+  },
+  {
+   "type": "p",
+   "text": "Flyvbjerg 把 outside view 做成了可执行的方法，叫 **reference class forecasting**：先找一组真正可比的已完成项目，看它们实际结果的 distribution，再把你的项目放进去定位，最后才允许为确凿的差异微调。英国交通部门等机构已把它写进大型项目审批流程。缩小到个人尺度也一样：估时前先回忆最近三五次同类任务的实际耗时，用中位数当起点，而不是用「这次应该更快」当起点。"
+  },
+  {
+   "type": "p",
+   "text": "这里有个反直觉点：把计划拆得更细，未必让估时更准。步骤拆细会让 inside view 更生动、更自信，却依然漏掉计划外因素；真正校准估时的，是历史数据这个 anchor。这和前面聊过的贝叶斯思维是同一件事：base rate 先行，个案细节只做小幅修正。古罗马人有句 festina lente，意思接近：想快，先别把估时建立在愿望上。"
+  },
+  {
+   "type": "p",
+   "text": "下次估时，不妨做个小实验：先写下 inside view 的数字，再写下「上次同类事实际用了多久」，看两个数字差多少。差距本身，就是你这台估时机器的系统性偏差——测出来，才谈得上修正。"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Kahneman & Tversky 1979 与 inside/outside view 综述",
+   "url": "https://resources.rework.com/libraries/cognitive-biases-at-work/planning-fallacy"
+  },
+  {
+   "label": "Reference class forecasting 方法与证据",
+   "url": "https://www.behavioraleconomicslab.com/biases/planning-fallacy"
+  },
+  {
+   "label": "悉尼歌剧院与 Flyvbjerg 大型项目数据",
+   "url": "https://coloursglobal.substack.com/p/nobody-reads-the-cost-overrun-data"
+  }
+ ],
+ "questions": [
+  {
+   "q": "planning fallacy 的核心特征是哪一个？A. 完全不知道过去的经验 B. 明知同类事情过去总超时，仍低估这次的时间 C. 故意把工期报长以便偷懒",
+   "answer": "B。它的定义就包含「明知过去拖延、仍预测这次顺利」，所以不是无知或偷懒，而是估算方式本身的系统性偏差。"
+  },
+  {
+   "q": "inside view 为什么必然偏乐观？用一句话回答。",
+   "answer": "因为它只想象计划内的步骤顺利推进，而真正造成拖延的计划外意外按定义不在想象之中。"
+  },
+  {
+   "q": "用 reference class forecasting 估一个新项目的工期，第一步应该做什么？A. 把任务拆到最细逐项估时 B. 找一组可比的已完成项目，看它们实际耗时的分布 C. 在乐观估计上加 10% 余量",
+   "answer": "B。先用同类项目的实际结果分布做锚点，再为确凿差异微调；拆细任务和随手加余量都仍停留在 inside view。"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "festina lente",
+   "note": "拉丁语，读作 fes-TEE-nah LEN-teh，意为「慢慢地赶快」，是古罗马流传的格言，强调欲速则不达、稳中求快。"
+  }
+ ]
+}
