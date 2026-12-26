@@ -639,13 +639,14 @@ function initInteract(){
         seq=d.seq;stance=d.stance;
         localStorage.setItem('board_seq',String(seq));
         localStorage.setItem('board_stance',stance);
-        showToast('么么哒，你是第 '+seq+' 个互动者');
+        if(box.hidden)showToast('么么哒，你是第 '+seq+' 个互动者');
       }).catch(()=>{showToast('网络开小差了，稍后再试');})
         .finally(()=>{interacting=false;});
     }else if(seq&&s!==stance){
       stance=s;localStorage.setItem('board_stance',stance);
       postInteract(s).catch(()=>{});
     }
+    if(seq&&!triple)showToast('么么哒，你是第 '+seq+' 个互动者');
     if(triple){
       box.hidden=false;err.textContent='';
       setTimeout(()=>input.focus(),60);
