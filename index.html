@@ -693,7 +693,7 @@ function initInteract(){
   }
   const lanes=[0,0,0]; // next-free timestamps
   function spawn(){
-    boardTimers.push(setTimeout(spawn,1500+Math.random()*2000));
+    boardTimers.push(setTimeout(spawn,700+Math.random()*800));
     if(reduced||document.hidden||!stage)return;
     const rect=stage.getBoundingClientRect();
     if(!stage.hidden&&(rect.bottom<0||rect.top>window.innerHeight))return;
@@ -715,10 +715,10 @@ function initInteract(){
     el.textContent=item.content;
     el.style.top=(lane*29+4)+'px';
     const textW=[...item.content].length*15+10;
-    const speed=78+Math.random()*24; // px per second (was 52+16, +50% per yu 2026-12-27)
+    const speed=90; // px per second, uniform (yu 2026-12-27)
     const dur=(rect.width+textW)/speed;
     el.style.animationDuration=dur+'s';
-    lanes[lane]=now+(textW/speed)*1000+700;
+    lanes[lane]=now+(textW/speed)*1000+250;
     el.addEventListener('animationend',()=>el.remove());
     stage.appendChild(el);
     if(queue.length<10&&!loadedAll)fetchBatch();
