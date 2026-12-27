@@ -715,7 +715,7 @@ function initInteract(){
     el.textContent=item.content;
     el.style.top=(lane*29+4)+'px';
     const textW=[...item.content].length*15+10;
-    const speed=52+Math.random()*16; // px per second
+    const speed=78+Math.random()*24; // px per second (was 52+16, +50% per yu 2026-12-27)
     const dur=(rect.width+textW)/speed;
     el.style.animationDuration=dur+'s';
     lanes[lane]=now+(textW/speed)*1000+700;
