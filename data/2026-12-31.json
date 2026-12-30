@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-31",
+ "weekday": "星期四",
+ "sections": [
+  {
+   "title": "🔥 今日头条",
+   "items": [
+    {
+     "title": "俄称新一轮俄乌和平谈判最早1月在阿布扎比举行",
+     "summary": "克里姆林宫助理乌沙科夫周三称美方特使正推动1月在阿布扎比再谈，11月首轮未获突破；双方新年停火将于周三晚开始、持续至1月2日",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/europe/us-working-new-round-russia-ukraine-peace-talks-january-kremlin-says-2026-12-30/"
+    },
+    {
+     "title": "停火前俄军袭击致基辅大部停电",
+     "summary": "基辅市军事管理局与电力公司DTEK称周三袭击后全市10区中7区断电，泽连斯基称俄无人机全天持续打击输电线路与发电设施",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/most-kyiv-without-electricity-after-russian-strikes-officials-say-2026-12-30/"
+    },
+    {
+     "title": "路透援引消息人士：特朗普幕僚商讨伊朗下一步、或涉及古巴",
+     "summary": "路透援引两名知情人士称特朗普高级国安幕僚周三在海湖庄园开会讨论伊朗问题，第二名消息人士称古巴也可能在议程上，尚未有官方结论",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/us/trump-aides-meet-iran-next-steps-possibly-cuba-sources-say-2026-12-30/"
+    },
+    {
+     "title": "2027年“两新”首批资金下达：设备更新约490亿元、以旧换新400亿元",
+     "summary": "国家发改委12月30日称首批约490亿元支持约2500个设备更新项目，另下达400亿元消费品以旧换新资金，赶在元旦春节前启动",
+     "source": "国家发展改革委",
+     "url": "http://www.ndrc.gov.cn/fggz/202612/t20261230_1410936.html"
+    },
+    {
+     "title": "印控克什米尔数十年来最强降雪已致25人死亡",
+     "summary": "当地官员称一周强降雪引发多起雪崩致至少21人死亡、另4人死于巨石砸车，过去24小时已救援1000多名被困游客与居民",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/business/environment/heaviest-snowfall-decades-kills-25-indian-kashmir-authorities-say-2026-12-30/"
+    }
+   ]
+  },
+  {
+   "title": "🤖 AI / 科技",
+   "items": [
+    {
+     "title": "谷歌确认Gemini 4两款模型代码在圣诞期间被窃",
+     "summary": "谷歌12月29日披露攻击者利用员工凭证漏洞，于12月24至25日进入独立云测试环境复制Gemini 4 Hydrogen与Carbon代码，称未见用户或训练数据被访问迹象，是否含模型权重未说明",
+     "source": "9to5Google",
+     "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
+    },
+    {
+     "title": "摩尔线程发布MTT S6000与夸娥十万卡集群方案",
+     "summary": "12月29日MDC 2026上摩尔线程推出AI算力为上代3倍的S6000、256卡超节点C256及240 EFLOPS夸娥十万卡方案，并称新品尚处客户对接阶段、未形成销售收入",
+     "source": "国家科技创新中心",
+     "url": "https://www.ncsti.gov.cn/kjdt/scyq/zgckxc/zgcdt/202612/t20261230_270932.html"
+    },
+    {
+     "title": "智元发布103自由度超写实人形机器人NORA原型机",
+     "summary": "NORA高1.74米、重49公斤，面部29个自由度、全身最高103个自由度，可跳芭蕾等多种舞蹈，智元计划2027年推出商用版但未公布价格",
+     "source": "Interesting Engineering",
+     "url": "https://interestingengineering.com/ai-robotics/nora-agibot-unveils-humanoid-robot"
+    },
+    {
+     "title": "意大利四季度网络攻击激增十余倍，银行能源电信成目标",
+     "summary": "意大利政府周三称10月1日至12月28日确认影响的网络事件达1422起，远高于去年同期137起，银行、能源与电信企业是主要目标",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/litigation/italy-reports-surge-cyberattacks-banks-energy-it-firms-2026-12-30/"
+    },
+    {
+     "title": "年末攻击浪潮下全球银行收紧网络防御",
+     "summary": "路透称亚洲与欧洲多家银行本周在假期金融服务受扰后加强网络安全，监管机构也加大审查力度",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/government/wrapup-banks-tighten-cyber-defences-amid-wave-year-end-attacks-2026-12-30/"
+    }
+   ]
+  },
+  {
+   "title": "💻 开源 / GitHub 今日热门",
+   "items": [
+    {
+     "title": "mattpocock/skills",
+     "summary": "面向真实工程师的agent skills合集，来自作者自己的.agents目录 ⭐362,314 · 今日+1,134",
+     "source": "GitHub",
+     "url": "https://github.com/mattpocock/skills"
+    },
+    {
+     "title": "HeyPuter/everything",
+     "summary": "从零重建并开源世界上的软件，涵盖办公、Photoshop、CAD等方向 ⭐18,781 · 今日+692",
+     "source": "GitHub",
+     "url": "https://github.com/HeyPuter/everything"
+    },
+    {
+     "title": "pbakaus/impeccable",
+     "summary": "给coding agent的设计词汇表，用来打磨界面、抓出AI味的设计问题 ⭐133,952 · 今日+561",
+     "source": "GitHub",
+     "url": "https://github.com/pbakaus/impeccable"
+    },
+    {
+     "title": "NousResearch/hermes-agent",
+     "summary": "Nous Research推出的、会随使用成长的AI agent ⭐278,178 · 今日+390",
+     "source": "GitHub",
+     "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
+     "title": "shinyobjectz/raea",
+     "summary": "Render Anything Engine：让AI用TypeScript生成视频、动态图形、3D与游戏并在本地GPU渲染 ⭐8,755 · 今日+295",
+     "source": "GitHub",
+     "url": "https://github.com/shinyobjectz/raea"
+    }
+   ]
+  }
+ ]
+}
