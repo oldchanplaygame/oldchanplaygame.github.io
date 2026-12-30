@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-31",
+ "weekday": "星期四",
+ "title": "翻倍不用等一辈子：doubling time 与 72 法则",
+ "lead": "一笔钱每年涨 6%，多久翻倍？直觉常答十几年甚至更久；真正好用的答案是一个除法：72 ÷ 6 = 12 年。",
+ "body": [
+  {
+   "type": "p",
+   "text": "跨年最适合算一笔 **compound interest** 的账。复利的本质不是「每年多赚一点」，而是 **interest on interest**：今年的收益明年也参与生息。100 元年息 5%，第一年变 105 元，第二年不是 110 元，而是 110.25 元——多出的 0.25 元就是利息的利息。单看一年微不足道，拉长到几十年，曲线会从近乎直线悄悄翘起来，这正是 **exponential growth** 最反直觉的地方：前期慢得让人想放弃，后期快得让人来不及反应。"
+  },
+  {
+   "type": "h",
+   "text": "关键量不是涨了多少，而是多久翻一倍"
+  },
+  {
+   "type": "p",
+   "text": "指数增长有一个极漂亮的性质：**doubling time** 恒定，与起点大小无关。无论是 100 元变 200 元，还是 10 万元变 20 万元，只要年增长率不变，所需时间完全一样。数学上，若连续增长率是 `r`，翻倍时间 `τ = ln2 / r`，其中 `ln2 ≈ 0.693`。换成日常的年百分比，就得到流传几百年的 **rule of 72**：翻倍年数约等于 72 除以年增长率的百分数。年涨 6% 约 12 年翻倍，年涨 9% 约 8 年，年涨 3% 则要约 24 年。为什么是 72 而不是更精确的 69.3？因为 72 能被 2、3、4、6、8、9、12 整除，心算友好，且对每年复利一次的常见利率刚好够准。"
+  },
+  {
+   "type": "p",
+   "text": "反过来用同样锋利：想 10 年翻倍，需要年均约 7.2%；想 5 年翻倍，需要约 14.4%。这把模糊的「多赚点」变成可检验的门槛。它也能照出 **inflation** 的杀伤力：物价年涨 3%，购买力约 24 年减半——现金不动，也是一种缓慢的负复利。信用卡式的年化 24% 债务若任其滚动，约 3 年翻倍。同一条公式，方向不同，命运相反。粤语说「积少成多」，复利补了后半句：积得够久，少的会自己变多。"
+  },
+  {
+   "type": "h",
+   "text": "走出钱包：一切按比例增长的东西"
+  },
+  {
+   "type": "p",
+   "text": "只要增长量正比于当前存量，doubling time 就登场：细菌种群、病毒传播、用户增长、技能的 **compounding**——每天进步 1%，一年是 `1.01^365 ≈ 37.8` 倍；每天退步 1%，只剩约 0.03。这组数字被用滥了，但内核是真的：小比例乘上长时间，结果不小。也要看清边界：真实世界有 **carrying capacity**，资源、市场、身体都会让指数曲线弯成 S 形；收益率也不会年年恒定，波动本身会拖累复利。72 法则给的是量级感，不是承诺。反问自己：我手头那件想长期做的事，年增长率大概是多少？它的 doubling time，又是否短到值得等？"
+  },
+  {
+   "type": "p",
+   "text": "新年立目标时，与其许愿「今年翻倍」，不如先问：按我能持续的速度，翻倍要几年？若答案是 12 年，计划就该按 12 年设计，而不是按 12 个月焦虑。时间是复利里最便宜也最不可逆的投入——越早开始，`τ` 里需要跨越的翻倍次数就越多。"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Investor.gov（美国证券交易委员会）：What is compound interest? 含 Rule of 72",
+   "url": "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest?campaign=home"
+  },
+  {
+   "label": "Biology LibreTexts：Exponential Solution 与 doubling time = ln2/r",
+   "url": "https://bio.libretexts.org/Bookshelves/Ecology/Book%3A_Quantitative_Ecology_-_A_New_Unified_Approach_%28Lehman_Loberg_and_Clark%29/05%3A_Differential_and_Difference_Forms/5.03%3A_Exponential_Solution"
+  },
+  {
+   "label": "Wikipedia：Rule of 72（69.3 与 72 的取舍、精确公式）",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+  }
+ ],
+ "questions": [
+  {
+   "q": "年增长率 8% 时，用 72 法则估算翻倍约需几年？A. 6 年 B. 9 年 C. 12 年",
+   "answer": "B。72 ÷ 8 = 9 年，精确值约 9.01 年。"
+  },
+  {
+   "q": "一笔投资想在 6 年内翻倍，年均增长率大约需要多少？",
+   "answer": "约 12%。72 ÷ 6 = 12，即年均约 12%。"
+  },
+  {
+   "q": "物价每年上涨 4%，现金购买力大约几年减半？",
+   "answer": "约 18 年。72 ÷ 4 = 18，购买力减半时间与翻倍时间同理。"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "积少成多",
+   "note": "粤语日常也常用，普通话读 jī shǎo chéng duō，意思是由少量积累成大量；本文借它点出复利中时间积累的作用。"
+  }
+ ]
+}
