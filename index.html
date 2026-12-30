@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>果壳里的魚🐟</title>
+<link rel="preconnect" href="https://board.oldchanplaygame.dpdns.org" crossorigin>
+<link rel="preconnect" href="https://guokeli-board.oldchanplaygame.workers.dev" crossorigin>
 <style>
 :root{
   --bg:#f7f4ee;--bg2:#efe9dd;--card:#fffdf8;--text:#23201b;--muted:#7a7264;
@@ -63,6 +65,8 @@ a{color:inherit}
   animation-name:danmaku-fly;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform}
 @keyframes danmaku-fly{from{transform:translateX(0)}to{transform:translateX(-115vw)}}
 .danmaku-static{height:auto;color:var(--muted);font-size:14px;line-height:2}
+.danmaku-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:13px;letter-spacing:.14em;opacity:.65}
 .board-toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);z-index:70;
   background:var(--text);color:var(--bg);font-size:14px;padding:10px 22px;border-radius:99px;
   box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
@@ -329,7 +333,7 @@ function renderHome(){
     +'<input class="hp-field" id="msgHp" tabindex="-1" autocomplete="off" aria-hidden="true">'
     +'<div class="msg-err" id="msgErr"></div>'
     +'</div>'
-    +'<div class="danmaku" id="danmaku" hidden></div>'
+    +'<div class="danmaku" id="danmaku"><div class="danmaku-loading">留言弹幕加载中…</div></div>'
     +'<div class="board-toast" id="boardToast"></div>'
     +'</div>'
     +'<div class="home-foot">栏目还会慢慢长出来 · 历史记录都在各自的页面里</div>';
@@ -601,6 +605,36 @@ function renderEat(){
 /* ---------- interact: 顶/踩 + 留言弹幕 (pre-moderated) ---------- */
 const BOARD_APIS=['https://board.oldchanplaygame.dpdns.org','https://guokeli-board.oldchanplaygame.workers.dev'];
 const boardFetch=(path,opts)=>fetch(BOARD_APIS[0]+path,opts).catch(()=>fetch(BOARD_APIS[1]+path,opts));
+/* Idempotent GETs race both domains with a timeout: first success wins.
+   (POSTs keep the serial fallback so a slow-but-processed submit can't duplicate.) */
+function boardFetchRace(path){
+  return new Promise((resolve,reject)=>{
+    let settled=false,failed=0;
+    const ctrls=BOARD_APIS.map(()=>window.AbortController?new AbortController():null);
+    const timers=ctrls.map((c,i)=>c?setTimeout(()=>{try{c.abort();}catch(e){}},2500):null);
+    BOARD_APIS.forEach((base,i)=>{
+      fetch(base+path,ctrls[i]?{signal:ctrls[i].signal}:undefined).then(r=>{
+        if(settled)return;
+        if(!r.ok)throw new Error('board '+r.status);
+        settled=true;
+        timers.forEach(t=>clearTimeout(t));
+        ctrls.forEach((c,j)=>{if(j!==i&&c){try{c.abort();}catch(e){}}});
+        resolve(r);
+      }).catch(e=>{
+        if(settled)return;
+        if(++failed>=BOARD_APIS.length){timers.forEach(t=>clearTimeout(t));reject(e);}
+      });
+    });
+  });
+}
+/* Start fetching danmaku immediately on the home page, in parallel with the
+   manifest loads, instead of waiting for renderHome. */
+const danmakuEarly=(()=>{
+  const h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(h.length||new URLSearchParams(location.search).get('date'))return null;
+  return boardFetchRace('/danmaku?after=0&limit=100')
+    .then(r=>r.json()).catch(()=>null);
+})();
 let boardTimers=[];
 function boardCleanup(){boardTimers.forEach(t=>clearTimeout(t));boardTimers=[];}
 function initInteract(){
@@ -670,41 +704,68 @@ function initInteract(){
   send.onclick=doSend;
   input.onkeydown=e=>{if(e.key==='Enter')doSend();};
 
-  /* danmaku: loop through ALL approved messages, fetched in batches */
+  /* danmaku: replay last visit's cache instantly, refresh in background,
+     loop through ALL approved messages fetched in batches */
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let all=[],queue=[],lastId=0,loadedAll=false,fetching=false,lastFetch=0;
+  let all=[],queue=[],lastId=0,loadedAll=false,fetching=false,lastFetch=0,spawnStarted=false,spawned=0;
+  const seen=new Set();
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  async function fetchBatch(){
+  function showMessages(){
+    if(!all.length)return;
+    const ph=stage.querySelector('.danmaku-loading');if(ph)ph.remove();
+    stage.hidden=false;
+    if(reduced){
+      stage.classList.add('danmaku-static');
+      stage.innerHTML=all.slice(-5).map(it=>'<div>'+esc(it.content)+'</div>').join('');
+    }
+  }
+  function merge(items){
+    let added=0;
+    for(const it of items||[]){
+      if(!it||typeof it.content!=='string'||seen.has(it.id))continue;
+      seen.add(it.id);all.push(it);lastId=Math.max(lastId,it.id||0);added++;
+    }
+    if(added){
+      all.sort((a,b)=>a.id-b.id);
+      try{localStorage.setItem('board_danmaku_cache',JSON.stringify(all.slice(-500)));}catch(e){}
+      showMessages();
+    }
+    return added;
+  }
+  try{
+    const cached=JSON.parse(localStorage.getItem('board_danmaku_cache')||'[]');
+    if(Array.isArray(cached))merge(cached);
+  }catch(e){}
+  async function fetchBatch(useEarly){
     if(fetching)return;fetching=true;lastFetch=Date.now();
     try{
-      const r=await boardFetch('/danmaku?after='+lastId+'&limit=100');
-      if(r.ok){
-        const d=await r.json();
-        for(const it of d.items||[]){all.push(it);lastId=Math.max(lastId,it.id);}
-        if(!d.has_more)loadedAll=true;
-        if(all.length)stage.hidden=false;
-        if(reduced&&all.length){
-          stage.classList.add('danmaku-static');
-          stage.innerHTML=all.slice(-5).map(it=>'<div>'+esc(it.content)+'</div>').join('');
-        }
+      let d=null;
+      if(useEarly&&danmakuEarly)d=await danmakuEarly;
+      if(!d){
+        const r=await boardFetchRace('/danmaku?after='+lastId+'&limit=100');
+        d=await r.json();
       }
-    }catch(e){}
+      merge(d.items);
+      if(!d.has_more)loadedAll=true;
+      if(!all.length){const ph=stage.querySelector('.danmaku-loading');if(ph)ph.textContent='暂时还没有留言';}
+    }catch(e){
+      if(!all.length){const ph=stage.querySelector('.danmaku-loading');if(ph)ph.textContent='弹幕暂时没加载出来';}
+    }
     fetching=false;
   }
   const lanes=[0,0,0]; // next-free timestamps
-  function spawn(){
-    boardTimers.push(setTimeout(spawn,700+Math.random()*800));
+  function spawnItem(){
     if(reduced||document.hidden||!stage)return;
     const rect=stage.getBoundingClientRect();
-    if(!stage.hidden&&(rect.bottom<0||rect.top>window.innerHeight))return;
+    if(rect.bottom<0||rect.top>window.innerHeight)return;
     if(!queue.length){
-      if(!loadedAll){fetchBatch();return;}
-      if(!all.length){ /* page opened before first approval: keep checking */
-        if(Date.now()-lastFetch>20000){loadedAll=false;fetchBatch();}
+      if(!all.length){
+        if(loadedAll&&Date.now()-lastFetch>20000){loadedAll=false;fetchBatch(false);}
+        else if(!loadedAll)fetchBatch(false);
         return;
       }
       queue=shuffle(all.slice());
-      fetchBatch(); // pick up newly approved while looping
+      fetchBatch(false); // pick up newly approved while looping
     }
     const now=Date.now();
     const lane=lanes.indexOf(Math.min(...lanes));
@@ -718,12 +779,22 @@ function initInteract(){
     const speed=90; // px per second, uniform (yu 2026-12-27)
     const dur=(rect.width+textW)/speed;
     el.style.animationDuration=dur+'s';
+    /* first three start pre-scattered across the stage, not queued at the edge */
+    if(spawned<3)el.style.animationDelay=(-dur*[0.5,0.28,0.06][spawned])+'s';
+    spawned++;
     lanes[lane]=now+(textW/speed)*1000+250;
     el.addEventListener('animationend',()=>el.remove());
     stage.appendChild(el);
-    if(queue.length<10&&!loadedAll)fetchBatch();
+    if(queue.length<10&&!loadedAll)fetchBatch(false);
   }
-  fetchBatch().then(()=>{if(!reduced)spawn();});
+  function spawn(){
+    spawnStarted=true;
+    boardTimers.push(setTimeout(spawn,700+Math.random()*800));
+    spawnItem();
+  }
+  function startDanmaku(){if(reduced||spawnStarted)return;spawn();spawnItem();spawnItem();}
+  if(all.length)startDanmaku();
+  fetchBatch(true).then(startDanmaku);
 }
 
 /* ---------- router ---------- */
